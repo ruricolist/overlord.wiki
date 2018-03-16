@@ -1,6 +1,3 @@
-Overlord expects to be used alongside ASDF, with ASDF responsible for
-compiling and loading Lisp code, and Overlord doing everything else.
-
 Overlord is mostly independent of ASDF. It still, however, needs ASDF
 to resolve relative pathnames in Lisp code. Depending on ASDF in this
 respect is probably not unreasonable, since making it easy to locate a
