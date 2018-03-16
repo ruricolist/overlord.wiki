@@ -65,3 +65,5 @@ the script to choose *not* to write to the file if its output has not
 changed (e.g. using `overlord:write-file-if-changed`). In this way we
 achieve the same results as `redo-stamp` – the ability of a target to
 declare itself unchanged – without complicating the underlying model.
+
+[Grosskurth]: https://uwspace.uwaterloo.ca/handle/10012/2673
