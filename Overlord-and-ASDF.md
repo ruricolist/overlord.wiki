@@ -1,5 +1,5 @@
 Overlord is mostly independent of ASDF. It still, however, needs ASDF
-to resolve relative pathnames in Lisp code. Depending on ASDF in this
+to [resolve relative pathnames](../Finding-your-files) in Lisp code. Depending on ASDF in this
 respect is probably not unreasonable, since making it easy to locate a
 system’s files is what ASDF was designed for.
 
