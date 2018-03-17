@@ -1,0 +1,1 @@
+"Overlord is the monitor of the LISP System. It controls the handling of tapes, the reading and writing of entire core images, the historical memory of the system, and the taking of dumps." -- [Lisp 1.5 Programmer's Manual](http://web.archive.org/web/20060326065401/http://mhss.nease.net:80/lisp1.5/node41.html)
