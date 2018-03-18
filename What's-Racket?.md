@@ -18,8 +18,5 @@ The most abstraction a file-to-file build system can support is a
 abstract relationship between a file and a Lisp binding? The
 relationship is a *language*; the Lisp object is a *module*.
 
-Overlord models its support for making languages on Racket. It is not
-a direct imitation of Racket, however. In particular, the goal of Overlord is to provide a module system that is fundamentally dynamic at the level of modules: it should always be possible to redefine a module, just as it is always possible (in Lisp itself) to redefine a function.
-
 [Racket]: https://racket-lang.org/
 [Beautiful Racket]: http://beautifulracket.com
