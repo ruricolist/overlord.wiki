@@ -1,3 +1,6 @@
+Overlord models its support for making languages on Racket. It is not
+a direct imitation of Racket, however. In particular, the goal of Overlord is to provide a module system that is fundamentally dynamic at the level of modules: it should always be possible to redefine a module, just as it is always possible (in Lisp itself) to redefine a function.
+
 In Racket, languages are defined in two steps. In Racket, a language
 is a module. This module defines a reader, which returns syntax, and an
 expander, which gives that syntax meaning.
