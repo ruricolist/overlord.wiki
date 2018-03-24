@@ -28,7 +28,7 @@ You can define patterns for building files. Patterns must have names. You use pa
 
 Variables with dependencies mostly behave like `defvar`, in the sense that they are bound to a form that is evaluated once at load time. But unlike `defvar`, they have dependencies. When evaluated, the `define-target-var` checks if its dependencies are out of date; if the dependencies have changed, then the form is re-evaluated.
 
-Variables with dependencies get an implicit dependency on their definition form; if the form changes, they are considered out of date and will get re-evaluated.
+Variables with dependencies get an implicit dependency on their definition form. If the form changes, they are considered out of date.
 
 ### Configurations (`defconfig`)
 
@@ -48,15 +48,29 @@ Configurations with dependencies are mostly useful to move expensive computation
 
 ## Oracles
 
+Oracles let you depend on specific pieces of the Lisp environment or the OS environment. They are short pieces of data that are essentially self-describing, like the value of `*print-base*` or `$PATH`. The trick is to store the value (or a hash of the value) as its own stamp.
+
 ### Lisp variable oracles
+
+You can depend on the value of Lisp variables.
+
+Lisp variable oracles are intended to be used to express dependencies on reader control variables, like `*print-base*` or `*read-default-float-format*`. If you want to depend on a variable you defined, you should use `define-target-var` or `defconfig` and depend directly on the variable.
 
 ### Environment variable oracles
 
+You can depend on the value of an OS environment variable, like `CC` or `PATH`.
+
 ### System versions
+
+You can depend on the declared version of an ASDF system.
 
 ### Quicklisp dist versions
 
+You can depend on the version of a particular Quicklisp dist.
+
 ### Feature oracles
+
+You can depend on whether a particular feature is present in `*features*`.
 
 ### Writing your own oracles
 
