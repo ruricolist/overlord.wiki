@@ -38,7 +38,7 @@ Variables with dependencies get an implicit dependency on their definition form.
 
 Configurations are global Lisp bindings. They have some of the qualities of variables (they can be rebound) and some of the qualities of constants (they are evaluated at compile time, not load time). The important thing to understand about configurations is that they have an associated timestamp, which is dumped into the macroexpansion of the form, and thus saved in the fasl, and so persists across Lisp sessions.
 
-Configurations are fundamental to Overlord. They are the only thing besides files that can have timestamps.
+Configurations are fundamental to Overlord. They are the only thing besides files that can have timestamps. Most target-defining forms implicitly depend on a configuration that holds a copy of the definition. (This is how Overlord detects redefinitions.)
 
 ### Configuration targets (`define-target-config`)
 
