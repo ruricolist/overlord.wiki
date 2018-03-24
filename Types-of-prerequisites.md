@@ -24,6 +24,8 @@ You can depend on whether a directory exists. As long as the directory exists, t
 
 You can define patterns for building files. Patterns must have names. You use patterns by constructing a pattern reference with the name of the pattern and an input file. The reference, not the pattern itself, is what you depend on.
 
+Implicit patterns (that depend on only on extensions) would not be appropriate, since within a single Lisp image there might be multiple projects that use the same extension incompatibly. Thus patterns must be namespaced.
+
 ## Lisp prerequisites
 
 ### Variables with dependencies (`define-target-var`)
