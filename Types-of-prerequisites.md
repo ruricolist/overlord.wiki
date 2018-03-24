@@ -14,7 +14,7 @@ The build script for a file target is not required to update the file it builds 
 
 Using `write-file-if-changed` you can implement any file versioning scheme you like.
 
-### Directories
+### Directory targets
 
 You can depend on whether a directory exists. As long as the directory exists, the target is always considered up to date. If the directory does not exist, the target is considered out of date. Building the target simply creates the directory.
 
@@ -22,7 +22,7 @@ You can depend on whether a directory exists. As long as the directory exists, t
 
 You can define patterns for building files. Patterns must have names. You use patterns by constructing a pattern reference with the name of the pattern and an input file. The reference, not the pattern itself, is what you depend on.
 
-## Lisp targets
+## Lisp prerequisites
 
 ### Variables with dependencies (`define-target-var`)
 
@@ -50,11 +50,13 @@ Configurations with dependencies are mostly useful to move expensive computation
 
 Oracles let you depend on specific pieces of the Lisp environment or the OS environment. They are short pieces of data that are essentially self-describing, like the value of `*print-base*` or `$PATH`. The trick is to store the value (or a hash of the value) as its own stamp.
 
+Oracles are prerequisities, but not targets: you can depend on them but they cannot be "built".
+
 ### Lisp variable oracles
 
 You can depend on the value of Lisp variables.
 
-Lisp variable oracles are intended to be used to express dependencies on reader control variables, like `*print-base*` or `*read-default-float-format*`. If you want to depend on a variable you defined, you should use `define-target-var` or `defconfig` and depend directly on the variable.
+Lisp variable oracles are intended to be used to express dependencies on reader control variables, like `*print-base*` or `*read-default-float-format*`. If you want to depend on a variable you defined, you should use `defconfig` and depend directly on the variable.
 
 ### Environment variable oracles
 
