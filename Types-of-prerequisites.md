@@ -28,7 +28,7 @@ Implicit patterns (that depend on only on extensions) would not be appropriate, 
 
 ## Lisp prerequisites
 
-### Variables with dependencies (`define-target-var`)
+### Variable targets (`define-target-var`)
 
 Variables with dependencies mostly behave like `defvar`, in the sense that they are bound to a form that is evaluated once at load time. But unlike `defvar`, they have dependencies. When evaluated, the `define-target-var` checks if its dependencies are out of date; if the dependencies have changed, then the form is re-evaluated.
 
@@ -40,7 +40,7 @@ Configurations are global Lisp bindings. They have some of the qualities of vari
 
 Configurations are fundamental to Overlord. They are the only thing besides files that can have timestamps.
 
-### Configurations with dependencies (`define-target-config`)
+### Configuration targets (`define-target-config`)
 
 Configurations with dependencies are evaluated, like simple configurations, at compile time. But they also have dependencies, as if their dependencies are out of date at load time -- or whenever the form is re-evaluated -- they are rebuilt anyway.
 
