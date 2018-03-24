@@ -1,4 +1,4 @@
-Prerequisites can be targets (which have a script) or sources (which do not have a script). Sources are files without scripts, configurations (see below) and oracles. All other prerequisites are targets.
+Prerequisites can be targets (which have a script) or sources (which do not have a script). Sources are files without scripts, configurations (see below) and oracles. Everything else is a target.
 
 ## File targets
 
