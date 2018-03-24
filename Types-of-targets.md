@@ -1,18 +1,12 @@
 ## File targets
 
-### File metadata
+### Files with timestamps
 
-The simplest kind of target -- what is used when you depend directly on a pathname -- is a file metadata target. The stamp used for the target is a tuple of its last modification time and its size (according to `stat`).
+The simplest kind of target -- what is used when you depend directly on a pathname -- is a file metadata target. The stamp used for the target is a tuple of its last modification time and its size (according to `stat`). Using the size alongside the timestamp gets us most of the practical benefit of using file hashes, but is far cheaper.
 
-### File digest
+### File with digests
 
-Although it is not the default, it is still possible (when necessary) to depend on the digest of a file.
-
-### Directories
-
-You can depend on whether a directory exists. As long as the directory exists, the target is always considered up to date. If the directory does not exist, the target is considered out of date. Building the target simply creates the directory.
-
-### Patterns and pattern refs
+Although it is not the default, it is still possible to explicitly depend on the digest of a file.
 
 ### About `write-file-if-changed`
 
@@ -20,13 +14,33 @@ The build script for a file target is not required to update the file it builds 
 
 Using `write-file-if-changed` you can implement any file versioning scheme you like.
 
+### Directories
+
+You can depend on whether a directory exists. As long as the directory exists, the target is always considered up to date. If the directory does not exist, the target is considered out of date. Building the target simply creates the directory.
+
+### Patterns and pattern refs
+
+You can define patterns for building files. Patterns must have names. You use patterns by constructing a pattern reference with the name of the pattern and an input file. The reference, not the pattern itself, is what you depend on.
+
 ## Lisp targets
 
-### Variables with dependencies
+### Variables with dependencies (`define-target-var`)
 
-### Configurations
+Variables with dependencies mostly behave like `defvar`, in the sense that they are bound to a form that is evaluated once at load time. But unlike `defvar`, they have dependencies. When evaluated, the `define-target-var` checks if its dependencies are out of date; if the dependencies have changed, then the form is re-evaluated.
 
-### Configurations with dependencies
+Variables with dependencies get an implicit dependency on their definition form; if the form changes, they are considered out of date and will get re-evaluated.
+
+### Configurations (`defconfig`)
+
+Configurations are global Lisp bindings. They have some of the qualities of variables (they can be rebound) and some of the qualities of constants (they are evaluated at compile time, not load time). The important thing to understand about configurations is that they have an associated timestamp, which is dumped into the macroexpansion of the form, and thus saved in the fasl, and so persists across Lisp sessions.
+
+Configurations are fundamental to Overlord. They are the only thing besides files that can have timestamps.
+
+### Configurations with dependencies (`define-target-config`)
+
+Configurations with dependencies are evaluated, like simple configurations, at compile time. But they also have dependencies, as if their dependencies are out of date at load time -- or whenever the form is re-evaluated -- they are rebuilt anyway.
+
+Configurations with dependencies are mostly useful to move expensive computations from load time to compile time.
 
 ### Modules
 
