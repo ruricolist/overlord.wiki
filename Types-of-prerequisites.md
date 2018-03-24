@@ -48,7 +48,7 @@ Configurations with dependencies are mostly useful to move expensive computation
 
 ## Oracles
 
-Oracles let you depend on specific pieces of the Lisp environment or the OS environment. They are short pieces of data that are essentially self-describing, like the value of `*print-base*` or `$PATH`. The trick is to store the value (or a hash of the value) as its own stamp.
+Oracles let you depend on specific pieces of the Lisp environment or the OS environment. They are short pieces of data that are essentially self-describing, like the value of `*print-base*` or `PATH`. The trick is to store the value (or a hash of the value) as its own stamp.
 
 Oracles are prerequisities, but not targets: you can depend on them but they cannot be "built".
 
