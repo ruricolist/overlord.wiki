@@ -1,0 +1,1 @@
+It is possible to build every target known to Overlord simple by calling `overlord:build` with no arguments.
