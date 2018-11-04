@@ -19,17 +19,17 @@ Why do we need `defvar`? To hold state that we expect to change during the progr
 
 (If you think about it, `defvar` encapsulates a lot of what is distinctive about development in Lisp.)
 
-But if you think about it even more, there’s something familiar about `defvar`. It’s a bit like a target in a build system. Specifically it’s a bit like an order-only dependency in a Makefile.
+But there’s something familiar about `defvar`. It’s a bit like a target in a build system. Specifically, it’s a bit like an [order-only dependency](https://www.gnu.org/software/make/manual/html_node/Prerequisite-Types.html) in a Makefile.
 
-In Make order-only dependencies are the canonical way to depend on the existence of a directory. If the directory does not exist, it is created. If the directory already exists, nothing happens.
+In Make order-only dependencies are the canonical way to depend on the existence of a directory. If the directory does not exist, it is created; if the directory already exists, nothing happens.
 
-A variable defined using `defvar`, that holds a hash table, so you can write to the keys of that hash table later in your program – that’s quite a lot like a directory, isn’t it?
+A variable defined using `defvar`, that holds a hash table, so you can write to the keys of that hash table later in your program – isn’t that basically a directory?
 
-This is the basic idea of Overlord: state in the Lisp image is analogous to state in the file system, and we can tame the state in the Lisp image the same way we tame the state in the file system: with a build system.
+This is the basic idea of Overlord: state in the Lisp image is analogous to state in the file system, and we can tame it the same way we tame the file system: with a sufficiently powerful build system.
 
 ## define-var-once
 
-Let’s go a step farther. The most annoying thing about `defvar` is that, if you change the definition, it has no effect – the variable is not updated. Now consider `define-var-once`.
+The most annoying thing about `defvar` is that, if you change the definition, it has no effect – the variable is not updated. Now consider `define-var-once`.
 
 ```
 (define-var-once *table* (dict :x 1))
@@ -41,14 +41,12 @@ Let’s go a step farther. The most annoying thing about `defvar` is that, if yo
 (gethash :x *table*) => 3
 ```
 
-Most of the time, `overlord:define-var-once` behaves the same as `defvar` – unless the definition is changed. If the definition changes, the variable is considered out of date. (How this is possible will be explained later.)
-
-Time to review.
+A `overlord:define-var-once` form behaves the same as `defvar` – unless the definition is changed. If the definition changes, the variable is considered out of date. (How this is works will be explained later.)
 
 For `defvar`, the variable is considered out of date under only one condition:
 - the variable is unbound
 
-But for `overlord:define-var-once`, the variable is considered out of date under either of two conditions:
+But for `define-var-once`, the variable is considered out of date under either of two conditions:
 - the variable is unbound
 - the definition in the `define-var-once` form has changed.
 
@@ -80,9 +78,9 @@ Now we have a variable that will be re-evaluated under three conditions:
 - if the definition changes
 - if the file found at `*my-file*` changes.
 
-This is a substantial improvement; the definition of `*file-lines*` is now much more precise. But there is an obvious hole: what if you change the name of the file? Then `*file-lines*` will be out of date, because it will be out of date.
-
 ## defconfig, pt. 1
+
+The new definition of `*file-lines*` is now much more precise. But there is an obvious flaw: what if you change the name of the file? Then `*file-lines*` will be out of date, because it will be out of date.
 
 Here’s a better version:
 
@@ -103,6 +101,8 @@ Notice the new dependency. We now have a variable that will only be re-evaluated
 - if the file found at `+my-file+` changes.
 
 The quotation mark in the `:depends-on` form creates a dependency on the variable itself, rather than on the value of the variable. Variables defined with Overlord have timestamps that other variables can depend on.
+
+(You should use a `+cage+` instead of `*earmuffs*` when defining variables with `defconfig`, for reasons that will be explained later.)
 
 ## building files with file-target
 ### finding your files
