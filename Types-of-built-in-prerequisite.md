@@ -46,8 +46,6 @@ Configurations with dependencies are evaluated, like simple configurations, at c
 
 Configurations with dependencies are mostly useful to move expensive computations from load time to compile time.
 
-### Modules
-
 ### Phony targets
 
 ## Oracles
