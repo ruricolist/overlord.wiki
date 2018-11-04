@@ -15,7 +15,7 @@ To review: there are two ways to define a global variable (`defparameter` and `d
 (gethash :x *table*) => 1
 ```
 
-Why do we need `defvar`? To hold state that we expect to change during the program’s run. And why do we need `defvar` to behave the way it does – not to re-evaluate its form? To avoid destroying the state we have built up in the course of development.
+Why do we need `defvar`? To hold state that we expect to change during the program’s run. And why do we need `defvar` to behave the way it does – not to re-evaluate its form? To avoid destroying the state we have built up in the course of development when we re-load our source files.
 
 (If you think about it, `defvar` encapsulates a lot of what is distinctive about development in Lisp.)
 
@@ -23,13 +23,13 @@ But there’s something familiar about `defvar`. It’s a bit like a target in a
 
 In Make order-only dependencies are the canonical way to depend on the existence of a directory. If the directory does not exist, it is created; if the directory already exists, nothing happens.
 
-A variable defined using `defvar`, that holds a hash table, so you can write to the keys of that hash table later in your program – isn’t that basically a directory?
+You need a directory to exist before you can start writing to files in it. A variable defined using `defvar`, that holds a hash table, so you can write to the keys of that hash table later in your program – why is that different?
 
 This is the basic idea of Overlord: state in the Lisp image is analogous to state in the file system, and we can tame it the same way we tame the file system: with a sufficiently powerful build system.
 
 ## define-var-once
 
-The most annoying thing about `defvar` is that, if you change the definition, it has no effect – the variable is not updated. Now consider `define-var-once`.
+The most annoying thing about `defvar` is that if you change the definition, nothing happens – the variable is not updated. Now consider `define-var-once`.
 
 ```
 (define-var-once *table* (dict :x 1))
@@ -102,6 +102,8 @@ Notice the new dependency. We now have a variable that will only be re-evaluated
 
 The quotation mark in the `:depends-on` form creates a dependency on the variable itself, rather than on the value of the variable. Variables defined with Overlord have timestamps that other variables can depend on.
 
+When I said “timestamp,” perhaps you started to worry. Reliance on the ability to order timestamps is arguably Make’s second biggest mistake (after tabs). But Overlord only uses timestamps for equality, not ordering. And while the Lisp standard only provides for timestamps to the nearest second, Overlord timestamps are generated using [local-time][], so they are precise to the nanosecond on all supported Lisps (and even on Windows).
+
 (You should use a `+cage+` instead of `*earmuffs*` when defining variables with `defconfig`, for reasons that will be explained later.)
 
 ## building files with file-target
@@ -115,3 +117,4 @@ The quotation mark in the `:depends-on` form creates a dependency on the variabl
 
 [Alexandria]: http://common-lisp.net/project/alexandria/
 [Serapeum]: https://github.com/ruricolist/serapeum
+[local-time]: https://common-lisp.net/project/local-time/
