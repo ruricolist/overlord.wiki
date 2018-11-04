@@ -17,7 +17,7 @@ To review: there are two ways to define a global variable (`defparameter` and `d
 
 Why do we need `defvar`? To hold state that we expect to change during the program’s run. And why do we need `defvar` to behave the way it does – not to re-evaluate its form? To avoid destroying the state we have built up in the course of development.
 
-If you think about it, `defvar` encapsulates a lot of what is distinctive about development in Lisp.
+(If you think about it, `defvar` encapsulates a lot of what is distinctive about development in Lisp.)
 
 But if you think about it even more, there’s something familiar about `defvar`. It’s a bit like a target in a build system. Specifically it’s a bit like an order-only dependency in a Makefile.
 
