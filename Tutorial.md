@@ -41,7 +41,7 @@ The most annoying thing about `defvar` is that if you change the definition, not
 (gethash :x *table*) => 3
 ```
 
-A `define-var-once` form behaves the same as `defvar` – unless the definition is changed. If the definition changes, the variable is considered out of date. (How this is works will be explained later.)
+A `define-var-once` form behaves the same as `defvar` – unless the definition is changed. If the definition changes, the variable is considered out of date.
 
 For `defvar`, the variable is considered out of date under only one condition:
 
@@ -81,7 +81,7 @@ Now we have a variable that will be re-evaluated under three conditions:
 2. if the definition changes
 3. if the file found at `*my-file*` changes.
 
-## defconfig, pt. 1
+## defconfig
 
 The new definition of `*file-lines*` is now much more precise. But there is an obvious flaw: what if you change the name of the file? Then `*file-lines*` will be out of date, because it will contain the data from the wrong file.
 
@@ -108,7 +108,7 @@ The quotation mark in the `:depends-on` form creates a dependency on the variabl
 
 When I said “timestamp,” perhaps you started to worry. Reliance on the ability to order timestamps is arguably Make’s second biggest mistake (after tabs). But Overlord only uses timestamps for equality, not ordering. And while the Lisp standard only provides for timestamps to the nearest second, Overlord timestamps are generated using [local-time][], so they are precise to the nanosecond on all supported Lisps (and even on Windows).
 
-(You should use a `+cage+` instead of `*earmuffs*` when defining variables with `defconfig`, for reasons that will be explained later.)
+(You should use a `+cage+` instead of `*earmuffs*` when defining variables with `defconfig`, for reasons that are outside the scope of a tutorial.)
 
 ## dynamic dependencies
 
@@ -174,10 +174,6 @@ Now that we now how file names are resolved, we are ready to introduce `file-tar
 
 ### write-file-if-changed
 ## building files with defpattern
-## understanding defconfig
-## miscellaneous Lisp targets: define-target-config and deftask
-## miscellaneous filesystem targets: directory, digest and system-resource
-## about oracles
 
 [Alexandria]: http://common-lisp.net/project/alexandria/
 [Serapeum]: https://github.com/ruricolist/serapeum
