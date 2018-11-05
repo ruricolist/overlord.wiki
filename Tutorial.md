@@ -44,11 +44,13 @@ The most annoying thing about `defvar` is that if you change the definition, not
 A `overlord:define-var-once` form behaves the same as `defvar` – unless the definition is changed. If the definition changes, the variable is considered out of date. (How this is works will be explained later.)
 
 For `defvar`, the variable is considered out of date under only one condition:
-- the variable is unbound
+
+1. the variable is unbound
 
 But for `define-var-once`, the variable is considered out of date under either of two conditions:
-- the variable is unbound
-- the definition in the `define-var-once` form has changed.
+
+1. the variable is unbound
+2. the definition in the `define-var-once` form has changed.
 
 ## define-target-var
 
@@ -74,9 +76,10 @@ This is a job for `define-target-var`.
 ```
 
 Now we have a variable that will be re-evaluated under three conditions:
-- if the variable is unbound
-- if the definition changes
-- if the file found at `*my-file*` changes.
+
+1. if the variable is unbound
+2. if the definition changes
+3. if the file found at `*my-file*` changes.
 
 ## defconfig, pt. 1
 
@@ -95,10 +98,11 @@ Here’s a better version:
 ```
 
 Notice the new dependency. We now have a variable that will only be re-evaluated under four conditions:
-- if the variable is unbound
-- if the definition changes
-- if the value of the variable `+my-file+` changes.
-- if the file found at `+my-file+` changes.
+
+1. if the variable is unbound
+2. if the definition changes
+3. if the value of the variable `+my-file+` changes.
+4. if the file found at `+my-file+` changes.
 
 The quotation mark in the `:depends-on` form creates a dependency on the variable itself, rather than on the value of the variable. Variables defined with Overlord have timestamps that other variables can depend on.
 
@@ -106,8 +110,68 @@ When I said “timestamp,” perhaps you started to worry. Reliance on the abili
 
 (You should use a `+cage+` instead of `*earmuffs*` when defining variables with `defconfig`, for reasons that will be explained later.)
 
-## building files with file-target
-### finding your files
+## dynamic dependencies
+
+Up to this point we have pretended that `:depends-on` is declarative.
+
+Consider a situation slightly similar to the above. In your project you have a file that holds a list of other files. You want to read all those files into a single string.
+
+```
+(defconfig +my-file+
+    (asdf:system-relative-pathname :my-project "my-file.txt"))
+
+(define-target-var *file-lines*
+    (lines (read-file-into-string +my-file+))
+  (:depends-on '+my-file+)
+  (:depends-on +my-file+))
+
+(overlord:define-target-var *big-string*
+    (with-output-to-string (s)
+      (dolist (file *file-lines*)
+        (write-string
+         (read-file-into-string
+          (:file file)))))
+  (:depends-on '*file-lines*)
+  ;;; !!!
+  (dolist (file *file-lines*)
+    (:depends-on (:file file))))
+```
+
+You can see that `:depends-on` is not actually a keyword, as it first appeared, but actually a local macro. In fact the macro is just a shorthand for `overlord:depends-on`; you could equally well just call the function.
+
+(You can even call `depends-on`. This records the specified dependencies as a dependency of the current package.)
+
+Note that, in this case, it would be more efficient to use `:files` and `:depends-on-all`:
+
+```
+(:depends-on-all (:files *file-lines*))
+```
+
+## where files come from
+
+At this point we need to stop and address the most awkward part of embedding a build system in Common Lisp: how do we find our files?
+
+There is no reliable way to do this. The closest thing to a standard is the ASDF convention: there are systems, with strings for names, and there is a configurable registry that translates the name of a system to a directory.
+
+Overlord builds on the ASDF convention. When resolving a relative file name, Overlord looks for the root directory of the system associated with the current package.
+
+The simplest case is where the package and the system have the same  name. In this case, you do not have to do anything.
+
+Otherwise, you have to tell Overlord what base directory to use for
+the current package belongs to by evaluating `set-package-base`.
+
+```
+;; Look for files relative to the base directory of system :my-proj.
+(set-package-base "" :my-proj)
+
+;; Look for files relative to ~/my-project.
+(set-package-base "~/my-project")
+```
+
+## building files
+
+Now that we now how file names are resolved, we are ready to introduce `file-target`.
+
 ### write-file-if-changed
 ## building files with defpattern
 ## understanding defconfig
