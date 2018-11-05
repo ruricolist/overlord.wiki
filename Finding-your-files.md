@@ -3,7 +3,7 @@ Overlord resolves relative pathnames based on `*package*`. If you write
 ```
 (in-package :my-project)
 
-(overlord:import-default regex
+(vernacular:import-default regex
  :as :free-regex
  :from "my.regex")
 ```
