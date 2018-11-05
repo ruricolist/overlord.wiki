@@ -41,7 +41,7 @@ The most annoying thing about `defvar` is that if you change the definition, not
 (gethash :x *table*) => 3
 ```
 
-A `overlord:define-var-once` form behaves the same as `defvar` – unless the definition is changed. If the definition changes, the variable is considered out of date. (How this is works will be explained later.)
+A `define-var-once` form behaves the same as `defvar` – unless the definition is changed. If the definition changes, the variable is considered out of date. (How this is works will be explained later.)
 
 For `defvar`, the variable is considered out of date under only one condition:
 
@@ -125,7 +125,7 @@ Consider a situation slightly similar to the above. In your project you have a f
   (:depends-on '+my-file+)
   (:depends-on +my-file+))
 
-(overlord:define-target-var *big-string*
+(define-target-var *big-string*
     (with-output-to-string (s)
       (dolist (file *file-lines*)
         (write-string
