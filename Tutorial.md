@@ -4,14 +4,21 @@
 
 Before we look at Overlord, stop and consider `defvar`. Take a moment to think about how strange it must seem coming from other programming languages.
 
-To review: there are two ways to define a global variable (`defparameter` and `defvar`). The difference between them is how they behave when re-evaluated in the same session: `defvar` only re-evaluates it definition if the variable has not already been defined.
+To review: there are two ways to define a global variable (`defparameter` and `defvar`). The difference between them is how they behave when evaluated in the same session: `defvar` only re-evaluates it definition if the variable has not already been defined.
 
 (All examples are in the `overlord-user` package, which includes Overlord as well as [Alexandria][] and [Serapeum][]).
 
 ```
+(defparameter *table-1* (dict :x 1))
+(gethash :x *table-1*) => 1
+(defparameter *table-1* (dict :x 2))
+;; The new value has overriden the old value.
+(gethash :x *table-1*) => 2
+
 (defvar *table* (dict :x 1))
 (gethash :x *table*) => 1
-(defvar *table* (dict :x 2)
+(defvar *table* (dict :x 2))
+;; The old value is preserved.
 (gethash :x *table*) => 1
 ```
 
@@ -50,7 +57,7 @@ For `defvar`, the variable is considered out of date under only one condition:
 But for `define-var-once`, the variable is considered out of date under either of two conditions:
 
 1. the variable is unbound
-2. the definition in the `define-var-once` form has changed.
+2. the definition in the `define-var-once` form has changed
 
 ## define-target-var
 
@@ -79,7 +86,7 @@ Now we have a variable that will be re-evaluated under three conditions:
 
 1. if the variable is unbound
 2. if the definition changes
-3. if the file found at `*my-file*` changes.
+3. if the file found at `*my-file*` changes
 
 ## defconfig
 
@@ -101,12 +108,12 @@ Notice the new dependency. We now have a variable that will only be re-evaluated
 
 1. if the variable is unbound
 2. if the definition changes
-3. if the value of the variable `+my-file+` changes.
-4. if the file found at `+my-file+` changes.
+3. if the file (initially) found at `+my-file+` changes
+4. if the value of the variable `+my-file+` changes
 
 The quotation mark in the `:depends-on` form creates a dependency on the variable itself, rather than on the value of the variable. Variables defined with Overlord have timestamps that other variables can depend on.
 
-When I said “timestamp,” perhaps you started to worry. Reliance on the ability to order timestamps is arguably Make’s second biggest mistake (after tabs). But Overlord only uses timestamps for equality, not ordering. And while the Lisp standard only provides for timestamps to the nearest second, Overlord timestamps are generated using [local-time][], so they are precise to the nanosecond on all supported Lisps (and even on Windows).
+<!-- When I said “timestamp,” perhaps you started to worry. Reliance on the ability to order timestamps is arguably Make’s second biggest mistake (after tabs). But Overlord only uses timestamps for equality, not ordering. And while the Lisp standard only provides for timestamps to the nearest second, Overlord timestamps are generated using [local-time][], so they are precise to the nanosecond on all supported Lisps (and even on Windows). -->
 
 (You should use a `+cage+` instead of `*earmuffs*` when defining variables with `defconfig`, for reasons that are outside the scope of a tutorial.)
 
