@@ -83,7 +83,7 @@ Now we have a variable that will be re-evaluated under three conditions:
 
 ## defconfig, pt. 1
 
-The new definition of `*file-lines*` is now much more precise. But there is an obvious flaw: what if you change the name of the file? Then `*file-lines*` will be out of date, because it will be out of date.
+The new definition of `*file-lines*` is now much more precise. But there is an obvious flaw: what if you change the name of the file? Then `*file-lines*` will be out of date, because it will contain the data from the wrong file.
 
 Here’s a better version:
 
