@@ -177,11 +177,30 @@ the current package belongs to by evaluating `set-package-base`.
 
 ## building files
 
-Now that we now how file names are resolved, we are ready to introduce `file-target`.
+Now that we know how file names are resolved, we are ready to introduce `file-target` and `defpattern`.
 
-### write-file-if-changed
-## building files with defpattern
+I’ve referred to Make previously in this tutorial, but now that we are actually building files, it must be admitted that Overlord does not use the Make model; it is an implementation of Redo.
+
+Here is an example from the documentation of the [Apenwarr][] implementation of Redo. It does a good job of showing how a Redo-style system differs from the Make model.
+
+```
+(defpattern c-object-file (in out) ()
+  (:depends-on in)
+  (let ((in.d (path-join in (extension "d")))
+        (in.c (path-join in (extension "c"))))
+    (cmd "gcc -MD -MF" in.d "-c -o" out in.c)
+    (let ((deps (read-file-into-string in.d)))
+      (:depends-on-all (lines deps)))))
+
+(file-target my-prog "myprog" (in out)
+  (let ((deps (list #p"a.o" #p"b.o")))
+    (:depends-on-all
+     (loop for dep in deps
+           collect (:pattern 'c-object-file dep)))
+    (cmd "gcc -o" out deps)))
+```
 
 [Alexandria]: http://common-lisp.net/project/alexandria/
 [Serapeum]: https://github.com/ruricolist/serapeum
 [local-time]: https://common-lisp.net/project/local-time/
+[Apenwarr]: https://github.com/apenwarr/redo
