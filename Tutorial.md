@@ -12,7 +12,7 @@ To review: there are two ways to define a global variable (`defparameter` and `d
 (defparameter *table-1* (dict :x 1))
 (gethash :x *table-1*) => 1
 (defparameter *table-1* (dict :x 2))
-;; The new value has overriden the old value.
+;; The new value overrides the old value.
 (gethash :x *table-1*) => 2
 
 (defvar *table* (dict :x 1))
