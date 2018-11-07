@@ -179,7 +179,7 @@ the current package belongs to by evaluating `set-package-base`.
 
 Now that we know how file names are resolved, we are ready to introduce `file-target` and `defpattern`.
 
-I’ve referred to Make previously in this tutorial, but now that we are actually building files, it must be admitted that Overlord does not use the Make model; it is an implementation of Redo.
+Up to this point, we’ve been comparing Overlord to Make, but now that we are actually building files, we must be admitted that Overlord does not use the Make model; it is an implementation of Redo.
 
 Here is an example from the documentation of the [Apenwarr][] implementation of Redo. It does a good job of showing how a Redo-style system differs from the Make model.
 
