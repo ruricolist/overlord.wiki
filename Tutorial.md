@@ -32,7 +32,7 @@ In Make order-only dependencies are the canonical way to depend on the existence
 
 You need a directory to exist before you can start writing to files in it. A variable defined using `defvar`, that holds a hash table, so you can write to the keys of that hash table later in your program – why is that different?
 
-This is the basic idea of Overlord: state in the Lisp image is analogous to state in the file system, and we can tame it the same way we tame the file system: with a sufficiently powerful build system.
+This is the basic idea of Overlord: state in the Lisp image is analogous to state in the file system, and we can tame it the same way we tame the file system: with an expressive build system.
 
 ## define-var-once
 
@@ -146,7 +146,7 @@ Consider a situation slightly similar to the above. In your project you have a f
 
 You can see that `:depends-on` is not actually a keyword, as it first appeared, but actually a local macro. In fact the macro is just a shorthand for `overlord:depends-on`; you could equally well just call the function.
 
-(You can even call `depends-on`. This records the specified dependencies as a dependency of the current package.)
+(You can even call `depends-on` outside of the definition of a target. This records the specified dependencies as a dependency of the current package. Packages are the top-level targets in Overlord, like `all` in a Makefile.)
 
 Note that, in this case, it would be more efficient to use `:files` and `:depends-on-all`:
 
@@ -201,10 +201,6 @@ Here is an example from the documentation of the [Apenwarr][] implementation of 
 ```
 
 Patterns must have names, since within a single Lisp image there might be multiple projects that use the same extension incompatibly.
-
-
-
-
 
 ### write-file-if-changed
 
