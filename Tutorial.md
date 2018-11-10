@@ -188,7 +188,7 @@ Here is an example from the documentation of the [Apenwarr][] implementation of 
   (:depends-on in)
   (let ((in.d (path-join in (extension "d")))
         (in.c (path-join in (extension "c"))))
-    (cmd "gcc -MD -MF" in.d "-c -o" out in.c)
+    (:run "gcc -MD -MF" in.d "-c -o" out in.c)
     (let ((deps (read-file-into-string in.d)))
       (:depends-on-all (lines deps)))))
 
@@ -200,13 +200,22 @@ Here is an example from the documentation of the [Apenwarr][] implementation of 
     (cmd "gcc -o" out deps)))
 ```
 
-Patterns must have names, since within a single Lisp image there might be multiple projects that use the same extension incompatibly.
+Note that both patterns and files must have names. In the case of a pattern the name is bound as a class; in the case of a file it is bound as a global lexical. Giving things names is the cost of doing everything inside Lisp. In one Lisp image there could be multiple projects using the same relative pathnames, or defining different ways to build files based on their extension. Names are necessary to differentiate them.
+
+`:run` is a DSL for shell commands. You should use it whenever possible, as it takes care of ensuring that the command is run in the right directory, even in a multi-threaded environment. See the docstring for `overlord:cmd` for an explanation of the syntax.
+
+`defpattern` defines a class. Equivalently, you could define the class using `defclass` and specialize some generic functions. But you should use `defpattern` if you can, since only patterns defined using `defpattern` will be considered out of date if the definition changes.
+
+The syntax of `file-target` is complex, since it needs to address different scenarios:
+
+1. Is the input file name hard-coded?
+2. Should creating the file be atomic?
+
+Creating files atomically is preferable – which is why there is syntactic support for it – but it is, unfortunately, sometimes impractical. In particular, surprisingly many command-line tools insist on generating an output file under a particular and do not accept options to redirect to a different file or to stdout.
 
 ### write-file-if-changed
 
 The build script for a file target is not required to update the file it builds (unless the file does not exist). The utility write-file-if-changed takes a string, or an array of bytes, and writes them out to a file only if they are different from the file's existing contents.
-
-Using write-file-if-changed you can implement any file versioning scheme you like.
 
 ## misc targets
 
