@@ -6,7 +6,7 @@ Before we look at Overlord, stop and consider `defvar`. Take a moment to think a
 
 To review: there are two ways to define a global variable (`defparameter` and `defvar`). The difference between them is how they behave when evaluated in the same session: `defvar` only re-evaluates it definition if the variable has not already been defined.
 
-(All examples are in the `overlord-user` package, which includes Overlord as well as [Alexandria][] and [Serapeum][]).
+(All examples are in the `overlord-user` package, which uses Overlord as well as [Alexandria][] and [Serapeum][]).
 
 ```
 (defparameter *table-1* (dict :x 1))
