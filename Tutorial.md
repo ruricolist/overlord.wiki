@@ -36,7 +36,7 @@ This is the basic idea of Overlord: state in the Lisp image is analogous to stat
 
 ## define-var-once
 
-The most annoying thing about `defvar` is that if you change the definition, nothing happens – the variable is not updated. Now consider `define-var-once`.
+The most annoying thing about `defvar` is that if you change the definition, nothing happens – the variable is not updated. Now consider `overlord:define-var-once`.
 
 ```
 (define-var-once *table* (dict :x 1))
