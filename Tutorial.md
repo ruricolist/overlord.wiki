@@ -79,7 +79,7 @@ This is a job for `define-target-var`.
 
 (define-target-var *file-lines*
     (lines (read-file-into-string *my-file*))
-  (:depends-on *my-file*))
+  (depends-on *my-file*))
 ```
 
 Now we have a variable that will be re-evaluated under three conditions:
@@ -100,8 +100,8 @@ Here’s a better version:
 
 (define-target-var *file-lines*
     (lines (read-file-into-string +my-file+))
-  (:depends-on '+my-file+)
-  (:depends-on +my-file+))
+  (depends-on '+my-file+)
+  (depends-on +my-file+))
 ```
 
 Notice the new dependency. We now have a variable that will only be re-evaluated under four conditions:
@@ -111,7 +111,7 @@ Notice the new dependency. We now have a variable that will only be re-evaluated
 3. if the file (initially) found at `+my-file+` changes
 4. if the value of the variable `+my-file+` changes
 
-The quotation mark in the `:depends-on` form creates a dependency on the variable itself, rather than on the value of the variable. Variables defined with Overlord have timestamps that other variables can depend on.
+The quotation mark in the `depends-on` form creates a dependency on the variable itself, rather than on the value of the variable. Variables defined with Overlord have timestamps that other variables can depend on.
 
 <!-- When I said “timestamp,” perhaps you started to worry. Reliance on the ability to order timestamps is arguably Make’s second biggest mistake (after tabs). But Overlord only uses timestamps for equality, not ordering. And while the Lisp standard only provides for timestamps to the nearest second, Overlord timestamps are generated using [local-time][], so they are precise to the nanosecond on all supported Lisps (and even on Windows). -->
 
@@ -119,7 +119,7 @@ The quotation mark in the `:depends-on` form creates a dependency on the variabl
 
 ## dynamic dependencies
 
-Up to this point we have pretended that `:depends-on` is declarative.
+Up to this point we have pretended that `depends-on` is declarative.
 
 Consider a situation slightly similar to the above. In your project you have a file that holds a list of other files. You want to read all those files into a single string.
 
@@ -129,8 +129,8 @@ Consider a situation slightly similar to the above. In your project you have a f
 
 (define-target-var *file-lines*
     (lines (read-file-into-string +my-file+))
-  (:depends-on '+my-file+)
-  (:depends-on +my-file+))
+  (depends-on '+my-file+)
+  (depends-on +my-file+))
 
 (define-target-var *big-string*
     (with-output-to-string (s)
@@ -138,20 +138,20 @@ Consider a situation slightly similar to the above. In your project you have a f
         (write-string
          (read-file-into-string
           (:file file)))))
-  (:depends-on '*file-lines*)
+  (depends-on '*file-lines*)
   ;;; !!!
   (dolist (file *file-lines*)
-    (:depends-on (:file file))))
+    (depends-on (:file file))))
 ```
 
-You can see that `:depends-on` is not actually a keyword, as it first appeared, but actually a local macro. In fact the macro is just a shorthand for `overlord:depends-on`; you could equally well just call the function.
+You can see that `depends-on` is actually just a function: not a keyword, not a macro.
 
 (You can even call `depends-on` outside of the definition of a target. This records the specified dependencies as a dependency of the current package. Packages are the top-level targets in Overlord, like `all` in a Makefile.)
 
-Note that, in this case, it would be more efficient to use `:files` and `:depends-on-all`:
+Note that, in this case, it would be more efficient to use `files` and `depends-on-all`:
 
 ```
-(:depends-on-all (:files *file-lines*))
+(depends-on-all (files *file-lines*))
 ```
 
 ## where files come from
@@ -202,7 +202,7 @@ Here is an example from the documentation of the [Apenwarr][] implementation of 
 
 Note that both patterns and files must have names. In the case of a pattern the name is bound as a class; in the case of a file it is bound as a global lexical. Giving things names is the cost of doing everything inside Lisp. In one Lisp image there could be multiple projects using the same relative pathnames, or defining different ways to build files based on their extension. Names are necessary to differentiate them.
 
-`:run` is a DSL for shell commands. You should use it whenever possible, as it takes care of ensuring that the command is run in the right directory, even in a multi-threaded environment. See the docstring for `overlord:cmd` for an explanation of the syntax.
+`run` is a DSL for shell commands. You should use it whenever possible, as it takes care of ensuring that the command is run in the right directory, even in a multi-threaded environment. See the docstring for `overlord:cmd` for an explanation of the syntax.
 
 `defpattern` defines a class. Equivalently, you could define the class using `defclass` and specialize some generic functions. But you should use `defpattern` if you can, since only patterns defined using `defpattern` will be considered out of date if the definition changes.
 
@@ -221,13 +221,13 @@ The build script for a file target is not required to update the file it builds 
 
 ### directories
 
-You can depend on whether a directory exists using the `:directory-exists` keyword. As long as the directory exists, the target is always considered up to date. If the directory does not exist, the target is considered out of date. Building the target simply creates the directory.
+You can depend on whether a directory exists using `directory-exists` target. As long as the directory exists, the target is always considered up to date. If the directory does not exist, the target is considered out of date. Building the target simply creates the directory.
 
 ### digests
 
 The stamp used for a file is a tuple of its last modification time and its size (according to stat). Using the size alongside the timestamp gets us most of the practical benefit of using file hashes, but is far cheaper.
 
-You can construct file digest prequisities using the `:file-digest` keyword.
+You can construct file digest prerequisities using `file-digest`.
 
 ### phony targets
 
@@ -261,13 +261,13 @@ You can depend on whether a particular feature is present in `*features*`.
 
 #### Function oracles
 
-You can wrap any nullary function as an oracle.
+You can wrap any named, nullary function as an oracle.
 
 ## appendix: defconfig and define-target-config
 
-Configurations are global Lisp bindings. They have some of the qualities of variables (they can be rebound) and some of the qualities of constants (they are evaluated at compile time, not load time). The important thing to understand about configurations is that they have an associated timestamp, which is dumped into the macroexpansion of the form, and thus saved in the fasl, and so persists across Lisp sessions.
+Configurations are global Lisp bindings. They have some of the qualities of variables (they can be rebound) and some of the qualities of constants (they are evaluated at compile time, not load time). The important thing to understand about configurations is that they have an associated stamp (a hash) which is dumped into the macroexpansion of the form, and thus saved in the fasl, and so persists across Lisp sessions.
 
-Configurations are fundamental to Overlord. They are the only thing besides files that can have timestamps. Most target-defining forms implicitly depend on a configuration that holds a copy of the definition. (This is how Overlord detects redefinitions.)
+Configurations are fundamental to Overlord. Most target-defining forms implicitly depend on a configuration that holds a copy of the definition. (This is how Overlord detects redefinitions.)
 
 ### define-target-config
 
