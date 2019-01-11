@@ -137,7 +137,7 @@ Consider a situation slightly similar to the above. In your project you have a f
       (dolist (file *file-lines*)
         (write-string
          (read-file-into-string
-          (:file file)))))
+          (file file)))))
   (depends-on '*file-lines*)
   ;;; !!!
   (dolist (file *file-lines*)
@@ -185,18 +185,18 @@ Here is an example from the documentation of the [Apenwarr][] implementation of 
 
 ```
 (defpattern c-object-file (in out) ()
-  (:depends-on in)
+  (depends-on in)
   (let ((in.d (path-join in (extension "d")))
         (in.c (path-join in (extension "c"))))
-    (:run "gcc -MD -MF" in.d "-c -o" out in.c)
+    (run "gcc -MD -MF" in.d "-c -o" out in.c)
     (let ((deps (read-file-into-string in.d)))
-      (:depends-on-all (lines deps)))))
+      (depends-on-all (lines deps)))))
 
 (file-target my-prog "myprog" (in out)
   (let ((deps (list #p"a.o" #p"b.o")))
-    (:depends-on-all
+    (depends-on-all
      (loop for dep in deps
-           collect (:pattern 'c-object-file dep)))
+           collect (pattern-from 'c-object-file dep)))
     (cmd "gcc -o" out deps)))
 ```
 
