@@ -71,7 +71,7 @@ Would it be useful to be able to add other conditions? Consider a variable that 
 
 Using `defvar` saves effort: the file will only be read in once. But what if the file changes? Then we have to specifically ask Lisp to re-evaluate the definition.
 
-This is a job for `define-target-var`.
+This is a job for `overlord:define-target-var`.
 
 ```
 (defparameter *my-file*
@@ -104,7 +104,7 @@ Here’s a better version:
   (depends-on +my-file+))
 ```
 
-Notice the new dependency. We now have a variable that will only be re-evaluated under four conditions:
+Notice the new dependency. We now have a variable that will be re-evaluated under four conditions:
 
 1. if the variable is unbound
 2. if the definition changes
@@ -113,7 +113,7 @@ Notice the new dependency. We now have a variable that will only be re-evaluated
 
 The quotation mark in the `depends-on` form creates a dependency on the variable itself, rather than on the value of the variable. Variables defined with Overlord have timestamps that other variables can depend on.
 
-<!-- When I said “timestamp,” perhaps you started to worry. Reliance on the ability to order timestamps is arguably Make’s second biggest mistake (after tabs). But Overlord only uses timestamps for equality, not ordering. And while the Lisp standard only provides for timestamps to the nearest second, Overlord timestamps are generated using [local-time][], so they are precise to the nanosecond on all supported Lisps (and even on Windows). -->
+(When I said “timestamp,” perhaps you started to worry. Reliance on the ability to order timestamps is arguably Make’s second biggest mistake (after tabs). But Overlord only uses timestamps for equality, not ordering.)
 
 (You should use a `+cage+` instead of `*earmuffs*` when defining variables with `defconfig`, for reasons that are outside the scope of a tutorial.)
 
@@ -144,7 +144,7 @@ Consider a situation slightly similar to the above. In your project you have a f
     (depends-on (:file file))))
 ```
 
-You can see that `depends-on` is actually just a function: not a keyword, not a macro.
+You can see that `depends-on` is actually just a function: not a keyword, not a macro; just a function.
 
 (You can even call `depends-on` outside of the definition of a target. This records the specified dependencies as a dependency of the current package. Packages are the top-level targets in Overlord, like `all` in a Makefile.)
 
