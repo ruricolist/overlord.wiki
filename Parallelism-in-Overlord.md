@@ -1,7 +1,7 @@
 Overlord's support for parallelism is hidden behind a flag:
 
 ``` lisp
-(overlord:use-threads-p) => NIL ; The default.
+(overlord:use-threads-p) => NIL   ; The default.
 (setf (overlord:use-threads-p) t) ; Turn on parallelism.
 ```
 
