@@ -184,15 +184,15 @@ Up to this point, we’ve been comparing Overlord to Make, but now that we are a
 Here is an example from the documentation of the [Apenwarr][] implementation of Redo. It does a good job of showing how a Redo-style system differs from the Make model.
 
 ```
-(defpattern c-object-file (in out) ()
+(defpattern c-object-file (:in in :temp out) ()
   (depends-on in)
   (let ((in.d (path-join in (extension "d")))
         (in.c (path-join in (extension "c"))))
-    (run "gcc -MD -MF" in.d "-c -o" out in.c)
+    (cmd "gcc -MD -MF" in.d "-c -o" out in.c)
     (let ((deps (read-file-into-string in.d)))
       (depends-on-all (lines deps)))))
 
-(file-target my-prog "myprog" (in out)
+(file-target my-prog "myprog" (:in in :temp out)
   (let ((deps (list #p"a.o" #p"b.o")))
     (depends-on-all
      (loop for dep in deps
@@ -202,7 +202,7 @@ Here is an example from the documentation of the [Apenwarr][] implementation of 
 
 Note that both patterns and files must have names. In the case of a pattern the name is bound as a class; in the case of a file it is bound as a global lexical. Giving things names is the cost of doing everything inside Lisp. In one Lisp image there could be multiple projects using the same relative pathnames, or defining different ways to build files based on their extension. Names are necessary to differentiate them.
 
-`run` is a DSL for shell commands. You should use it whenever possible, as it takes care of ensuring that the command is run in the right directory, even in a multi-threaded environment. See the docstring for `overlord:cmd` for an explanation of the syntax.
+`cmd` is a DSL for shell commands. You should use it whenever possible, as it takes care of ensuring that the command is run in the right directory, even in a multi-threaded environment. See the docstring for `overlord:cmd` for an explanation of the syntax.
 
 `defpattern` defines a class. Equivalently, you could define the class using `defclass` and specialize some generic functions. But you should use `defpattern` if you can, since only patterns defined using `defpattern` will be considered out of date if the definition changes.
 
@@ -227,7 +227,7 @@ You can depend on whether a directory exists using `directory-exists` target. As
 
 The stamp used for a file is a tuple of its last modification time and its size (according to stat). Using the size alongside the timestamp gets us most of the practical benefit of using file hashes, but is far cheaper.
 
-You can construct file digest prerequisities using `file-digest`.
+You can construct file digest prerequisites using `file-digest`.
 
 ### phony targets
 
@@ -235,13 +235,13 @@ You can construct file digest prerequisities using `file-digest`.
 
 Oracles let you depend on specific pieces of the Lisp environment or the OS environment. They are short pieces of data that are essentially self-describing, like the value of `*print-base*` or `PATH`. The trick is to store the value (or a hash of the value) as its own stamp.
 
-Oracles are prerequisities, but not targets: you can depend on them but they cannot be "built".
+Oracles are prerequisites, but not targets: you can depend on them but they cannot be "built".
 
 #### Lisp variable oracles
 
 You can depend on the value of Lisp variables.
 
-Lisp variable oracles are intended to be used to express dependencies on reader control variables, like `*print-base*` or `*read-default-float-format*`. If you want to depend on a variable you defined, you should use `defconfig` and depend directly on the variable.
+Lisp variable oracles are for depending on reader control variables, like `*print-base*` or `*read-default-float-format*`. If you want to depend on a variable you defined, you should use `defconfig` and depend directly on the variable.
 
 #### Environment variable oracles
 
@@ -261,9 +261,9 @@ You can depend on whether a particular feature is present in `*features*`.
 
 #### Function oracles
 
-You can wrap any named, nullary function as an oracle.
+You can wrap any named function as an oracle.
 
-## appendix: defconfig and define-target-config
+## Appendix: defconfig and define-target-config
 
 Configurations are global Lisp bindings. They have some of the qualities of variables (they can be rebound) and some of the qualities of constants (they are evaluated at compile time, not load time). The important thing to understand about configurations is that they have an associated stamp (a hash) which is dumped into the macroexpansion of the form, and thus saved in the fasl, and so persists across Lisp sessions.
 
