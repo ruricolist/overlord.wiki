@@ -1,4 +1,4 @@
-# Overlord Tutorial
+# Overlord for Lispers: A Tutorial
 
 ## Prelude: defvar is weird
 
