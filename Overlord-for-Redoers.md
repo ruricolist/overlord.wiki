@@ -36,14 +36,14 @@ need another form of namespacing. Accordingly patterns are given names
 (when they are defined with `defpattern`) and must be invoked by name.
 
 All that said, Overlord is a surprisingly faithful implementation of
-Redo. It differs from Redo principally in having a very different idea
+Redo. It differs from Redo principally in having a much more generalized idea
 of what can be a target.
 
 Like most practical Redo implementations, Overlord does not (by
 default) hash files to determine if they have changed. The timestamp
 of the file, however, is treated as a hash-like value: the file is
 rebuilt whenever it changes. This avoids both the problems of hashing
-(slow) and the problems of timestamp ordering (unreliable clocks).
+(slow) and the problems of timestamp ordering (unreliable clocks). Actually the stamp of a file incorporates both its mtime and its size.
 
 One way Overlord deviates from the Redo model is in how it decides
 what is or is not a target. In Redo, this depends on the state of the
