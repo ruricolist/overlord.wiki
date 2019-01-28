@@ -16,17 +16,19 @@ When parallelism is turned on, it is used in three ways:
 (overlord:build 'all :jobs 20) ;Start 19 threads (beside the current thread).
 ```
 
-Overlord makes efficient use of the provided threads by storing profiling information about how long each target took to build. In builds after the first, the profiling information is used to schedule tasks onto threads in such a way that the slowest targets are built first. The idea is to avoid a worst-case scenario where the fastest targets monopolize the kernel, leaving an exceptionally slow target to be built last. E.g. instead of this:
+Overlord makes efficient use of the provided threads by storing profiling information about how long each target took to build. In builds after the first, the profiling information is used to schedule tasks onto threads in such a way that the slowest targets are built first. 
+
+The idea is to avoid a worst-case scenario where the fastest targets monopolize the kernel, leaving an exceptionally slow target to be built last. E.g. instead of this:
 
 ```
 .........
-......... -------
+......... _______
 ```
 
 We want this:
 
 ```
-------- .....
+_______ .....
 .............
 ```
 
