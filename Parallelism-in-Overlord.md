@@ -1,0 +1,35 @@
+Overlord's support for parallelism is hidden behind a flag:
+
+``` lisp
+(overlord:use-threads-p) => NIL ; The default.
+(setf (overlord:use-threads-p) t) ; Turn on parallelism.
+```
+
+When parallelism is turned on, it is used in three ways:
+
+1. The database is saved in background. This doesn't make things any faster, but it makes them *feel* faster.
+2. A permanent thread pool (2 threads for each processor) is allocated for the sole purpose of reading file metadata. This can substantially speed up null builds, especially on slow file systems.
+3. Targets are built in parallel. The number of threads to use for building defaults to the number of processors; if you want more (or fewer), you can specify the number as an argument to `build`:
+
+``` lisp
+(overlord:build 'all :jobs 1)  ;No parallelism please.
+(overlord:build 'all :jobs 20) ;Use up to 20 threads.
+```
+
+Overlord makes efficient use of the provided threads by storing profiling information about how long each target took to build. In builds after the first, the profiling information is used to schedule tasks onto threads in such a way that the slowest targets are built first. The idea is to avoid a worst-case scenario where the fastest targets monopolize the kernel, leaving an exceptionally slow target to be built last. E.g. instead of this:
+
+```
+.........
+......... -------
+```
+
+We want this:
+
+```
+------- .....
+.............
+```
+
+At the end of the build, Overlord prints information about the maximum level of concurrency actually achieved, so you can tune the size of the thread pool for future builds.
+
+A caveat: if you interrupt a threaded build, external processes that are spawned by the build are not automatically killed. At the moment, if you have to cancel a threaded build that makes heavy use of external processes, the safest way is simply to kill your Lisp process.
