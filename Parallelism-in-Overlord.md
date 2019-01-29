@@ -5,9 +5,9 @@ Overlord's support for parallelism is hidden behind a flag:
 (setf (overlord:use-threads-p) t) ; Turn on parallelism.
 ```
 
-When parallelism is turned on, it is used in three ways:
+When parallelism is enabled, it is used in three ways:
 
-1. The database is saved in background. This doesn't make things any faster, but it makes them *feel* faster.
+1. After a build, the database is saved in background. This doesn't make things any faster, but it makes them *feel* faster.
 2. A permanent thread pool (2 threads for each processor) is allocated for the sole purpose of reading file metadata. This can substantially speed up null builds, especially on slow file systems (and Windows).
 3. Targets are built in parallel, using fresh threads. The number of threads to spin up defaults to the number of processors; if you want more (or fewer), you can specify the number as an argument to `build`:
 
