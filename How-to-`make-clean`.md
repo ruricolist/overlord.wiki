@@ -1,5 +1,3 @@
-# How to `make clean`
-
 The short answer: don’t. Let Git do it for you, with git-clean:
 
 ``` lisp
