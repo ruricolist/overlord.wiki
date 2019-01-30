@@ -68,3 +68,5 @@ _______
 At the end of the build, Overlord prints information about the maximum level of concurrency actually achieved, so you can tune the size of the thread pool for future builds.
 
 A caveat: if you interrupt a threaded build, external processes that are spawned by the build are not automatically killed. At the moment, if you have to cancel a threaded build that makes heavy use of external processes, the safest way is simply to kill your Lisp process.
+
+Another caveat: at the time of this writing (2019), SBCL can deadlock during threaded builds. This is not a problem with Overlord, but a problem with SBCL: if you start a lot of threads in a fresh SBCL session, and those threads call generic functions, the process of initializing SBCL’s CLOS caches can deadlock.
