@@ -5,6 +5,8 @@ Overlord's support for parallelism is behind a flag:
 (setf (overlord:use-threads-p) t) ; Turn on parallelism.
 ```
 
+You cannot turn on parallelism during a build, or for part of a build; it is all or nothing.
+
 When parallelism is enabled, it is used in three ways:
 
 1. After a build, the database is saved in background. This doesn't make things any faster, but it makes them *feel* faster.
