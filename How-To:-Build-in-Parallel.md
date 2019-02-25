@@ -1,4 +1,4 @@
-Overlord's support for parallelism is hidden behind a flag:
+Overlord's support for parallelism is behind a flag:
 
 ``` lisp
 (overlord:use-threads-p) => NIL   ; The default.
