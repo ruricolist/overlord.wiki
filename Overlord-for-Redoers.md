@@ -39,14 +39,14 @@ All that said, Overlord is a surprisingly faithful implementation of
 Redo. It differs from Redo principally in having a much more generalized idea
 of what can be a target.
 
-Like most practical Redo implementations, Overlord does not (by
+1. Like most practical Redo implementations, Overlord does not (by
 default) hash files to determine if they have changed. The timestamp
 of the file, however, is treated as a hash-like value: the file is
-rebuilt whenever it changes. This avoids both the problems of hashing
-(slow) and the problems of timestamp ordering (unreliable clocks). Actually the stamp of a file incorporates both its mtime and its size.
-
-One way Overlord deviates from the Redo model is in how it decides
-what is or is not a target. In Redo, this depends on the state of the
+rebuilt whenever it changes. This avoids both the drawbacks of hashing
+(slow) and the drawbacks of timestamp ordering (unreliable clocks). 
+Actually the stamp of a file incorporates both its mtime and its size.
+2. Overlord deviates from the Redo model in how it decides
+what is a target. In Redo, this depends on the state of the
 file system – a prerequisite is a target under two conditions: it does
 not exist, or it exists and has an entry in the database. In Overlord,
 however, the database is discarded with every time the version of
@@ -56,14 +56,13 @@ source file because it exists, and has no entry in the newly created
 database. So, instead of relying on the database to determine what is
 or is not a target, Overlord treats an existing X as a target if and
 only if there is a build script for X.
-
-Another way Overlord deviates from the Redo model is in how it builds
-file targets. While it is possible to opt in to Redo-like behavior –
+3. Overlord deviates from the Redo model in how it builds
+file targets. Redo-like behavior –
 writing to a temp file that is atomically renamed to replace the
-target – scripts can also overwrite the target directly. This allows
+target – is encouraged, but scripts can also choose to overwrite the target directly. This allows
 the script to choose *not* to write to the file if its output has not
 changed (e.g. using `overlord:write-file-if-changed`). In this way we
 achieve the same results as `redo-stamp` – the ability of a target to
-declare itself unchanged – without complicating the underlying model.
+declare itself unchanged – without complicating the underlying model. (It also simplifies working with external tools that do not let you specify an output file – a bad design, but unfortunately a common one.)
 
 [Grosskurth]: https://uwspace.uwaterloo.ca/handle/10012/2673
