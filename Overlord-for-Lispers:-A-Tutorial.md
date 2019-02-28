@@ -184,7 +184,7 @@ Up to this point, we’ve been comparing Overlord to Make, but now that we are a
 Here is an example from the documentation of the [Apenwarr][] implementation of Redo. It does a good job of showing how a Redo-style system differs from the Make model.
 
 ```
-(defpattern c-object-file (:in in :temp out) ()
+(defpattern c-object-file (:in in :out out) ()
   (depends-on in)
   (let ((in.d (path-join in (extension "d")))
         (in.c (path-join in (extension "c"))))
@@ -192,7 +192,7 @@ Here is an example from the documentation of the [Apenwarr][] implementation of 
     (let ((deps (read-file-into-string in.d)))
       (depends-on-all (lines deps)))))
 
-(file-target my-prog "myprog" (:in in :temp out)
+(file-target my-prog "myprog" (:in in :out out)
   (let ((deps (list #p"a.o" #p"b.o")))
     (depends-on-all
      (loop for dep in deps
@@ -202,7 +202,7 @@ Here is an example from the documentation of the [Apenwarr][] implementation of 
 
 Note that both patterns and files must have names. In the case of a pattern the name is bound as a class; in the case of a file it is bound as a global lexical. Giving things names is the cost of doing everything inside Lisp. In one Lisp image there could be multiple projects using the same relative pathnames, or defining different ways to build files based on their extension. Names are necessary to differentiate them.
 
-`cmd` is a DSL for shell commands. You should use it whenever possible, as it takes care of ensuring that the command is run in the right directory, even in a multi-threaded environment. See the docstring for `overlord:cmd` for an explanation of the syntax.
+`cmd` is a DSL for shell commands. You should use it whenever possible, as it takes care of ensuring that the command is run in the right directory, even in a multi-threaded environment.
 
 `defpattern` defines a class. Equivalently, you could define the class using `defclass` and specialize some generic functions. But you should use `defpattern` if you can, since only patterns defined using `defpattern` will be considered out of date if the definition changes.
 
