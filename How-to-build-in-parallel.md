@@ -1,4 +1,6 @@
-Overlord's support for parallelism is behind a flag:
+Overlord supports parallelism, but it is not on by default. Even without parallelism, it tries to discourage reliance on side effects by, whenever possible, randomizing the order in which targets are built.
+
+Support for parallelism is behind a flag:
 
 ``` lisp
 (overlord:use-threads-p) => NIL   ; The default.
