@@ -156,7 +156,7 @@ Note that, in this case, it would be more efficient to use `files` and `depends-
 
 ## Where files come from
 
-At this point we need to stop and address the most awkward part of embedding a REPL-centric build system in Common Lisp: how do we find our files? A command-line build system can rely on the working directory, but the working directory is meaningless in a multi-threaded environment.
+At this point we need to stop and address the most awkward part of making a REPL-centric build system: how do we find our files? A command-line build system can rely on the working directory, but the working directory is meaningless in a multi-threaded environment.
 
 The only standard is the ASDF convention: there are systems, with strings for names, and there is a configurable registry that translates the name of a system to a directory.
 
