@@ -117,7 +117,7 @@ The quotation mark in the `depends-on` form creates a dependency on the variable
 
 (You should use a `+cage+` instead of `*earmuffs*` when defining variables with `defconfig`, for reasons that are outside the scope of a tutorial.)
 
-## dynamic dependencies
+## Dynamic dependencies
 
 Up to this point we have pretended that `depends-on` is declarative.
 
@@ -154,11 +154,11 @@ Note that, in this case, it would be more efficient to use `files` and `depends-
 (depends-on-all (files *file-lines*))
 ```
 
-## where files come from
+## Where files come from
 
 At this point we need to stop and address the most awkward part of embedding a build system in Common Lisp: how do we find our files?
 
-There is no reliable way to do this. The closest thing to a standard is the ASDF convention: there are systems, with strings for names, and there is a configurable registry that translates the name of a system to a directory.
+The only standard is the ASDF convention: there are systems, with strings for names, and there is a configurable registry that translates the name of a system to a directory.
 
 Overlord builds on the ASDF convention. When resolving a relative file name, Overlord looks for the root directory of the system associated with the current package.
 
@@ -175,7 +175,7 @@ the current package belongs to by evaluating `set-package-base`.
 (set-package-base "~/my-project")
 ```
 
-## building files
+## Building files
 
 Now that we know how file names are resolved, we are ready to introduce `file-target` and `defpattern`.
 
@@ -202,7 +202,7 @@ Here is an example from the documentation of the [Apenwarr][] implementation of 
 
 Note that both patterns and files must have names. In the case of a pattern the name is bound as a class; in the case of a file it is bound as a global lexical. Giving things names is the cost of doing everything inside Lisp. In one Lisp image there could be multiple projects using the same relative pathnames, or defining different ways to build files based on their extension. Names are necessary to differentiate them.
 
-`cmd` is a DSL for shell commands. You should use it whenever possible, as it takes care of ensuring that the command is run in the right directory, even in a multi-threaded environment.
+`cmd` is a DSL for shell commands. You should use it when possible, as it takes care of ensuring that the command is run in the right directory, even in a multi-threaded environment.
 
 `defpattern` defines a class. Equivalently, you could define the class using `defclass` and specialize some generic functions. But you should use `defpattern` if you can, since only patterns defined using `defpattern` will be considered out of date if the definition changes.
 
@@ -217,21 +217,21 @@ Creating files atomically is preferable – which is why there is syntactic supp
 
 The build script for a file target is not required to update the file it builds (unless the file does not exist). The utility write-file-if-changed takes a string, or an array of bytes, and writes them out to a file only if they are different from the file's existing contents.
 
-## misc targets
+## Misc targets
 
-### directories
+### Directories
 
 You can depend on whether a directory exists using `directory-exists` target. As long as the directory exists, the target is always considered up to date. If the directory does not exist, the target is considered out of date. Building the target simply creates the directory.
 
-### digests
+### Digests
 
 The stamp used for a file is a tuple of its last modification time and its size (according to stat). Using the size alongside the timestamp gets us most of the practical benefit of using file hashes, but is far cheaper.
 
 You can construct file digest prerequisites using `file-digest`.
 
-### phony targets
+### Phony targets
 
-### oracles
+### Oracles
 
 Oracles let you depend on specific pieces of the Lisp environment or the OS environment. They are short pieces of data that are essentially self-describing, like the value of `*print-base*` or `PATH`. The trick is to store the value (or a hash of the value) as its own stamp.
 
