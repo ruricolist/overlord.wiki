@@ -41,6 +41,11 @@ A property list is treated as a list of options for the call to `run-program`.
     (cmd '(:output :string) "ls" #p"/tmp")
     ≡ (run-program-in-dir* '("ls" "/tmp") :output :string)
 
-In practice, however, if you want a string, however, you should use `$cmd`, which returns a string and strips any trailing newline.
+You can also inline the keywords arguments:
+
+    (cmd :output :string "ls" #p"/tmp")
+    ≡ (run-program-in-dir* '("ls" "/tmp") :output :string)
+
+In practice, however, if you want a string, however, you should use `$cmd`, which returns a string and strips any trailing newlines.
 
 [Shake]: https://shakebuild.com/
