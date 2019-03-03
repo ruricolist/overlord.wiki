@@ -18,7 +18,7 @@ If you don’t want to use `cmd`, don’t use UIOP directly. Instead, use `overl
 
 The point of `cmd` is to build up a list of strings that can be passed to `uiop:run-program`.
 
-A bare string is split into tokens (on spaces).
+A bare string is split on spaces.
 
     (cmd "ls /tmp")
     ≡ (run-program-in-dir* '("ls" "/tmp"))
@@ -41,7 +41,7 @@ A property list is treated as a list of options for the call to `run-program`.
     (cmd '(:output :string) "ls" #p"/tmp")
     ≡ (run-program-in-dir* '("ls" "/tmp") :output :string)
 
-You can also inline the keyword arguments:
+You can also inline any keyword arguments.
 
     (cmd "ls" #p"/tmp" :output :string)
     ≡ (run-program-in-dir* '("ls" "/tmp") :output :string)
