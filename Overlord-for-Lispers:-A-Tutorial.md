@@ -192,9 +192,9 @@ Here is an example from the documentation of the [Apenwarr][] implementation of 
     (let ((deps (read-file-into-string in.d)))
       (depends-on-all (lines deps)))))
 
-(file-target my-prog "myprog" (:in in :out out)
+(file-target my-prog "myprog" (:out out)
   (let ((deps (list #p"a.o" #p"b.o")))
-    (depends-on-all
+    (depends-on
      (loop for dep in deps
            collect (pattern-from 'c-object-file dep)))
     (cmd "gcc -o" out deps)))
@@ -211,7 +211,7 @@ The syntax of `file-target` is complex, since it needs to address different scen
 1. Is the input file name hard-coded?
 2. Should creating the file be atomic?
 
-Creating files atomically is preferable – which is why there is syntactic support for it – but it is, unfortunately, sometimes impractical. In particular, surprisingly many command-line tools insist on generating an output file under a particular and do not accept options to redirect to a different file or to stdout.
+Creating files atomically is preferable – which is why there is syntactic support for it – but it is, unfortunately, sometimes impractical. In particular, surprisingly many command-line tools insist on generating an output file under a name derived from the input file and do not accept options to redirect to a different file or to stdout.
 
 ### write-file-if-changed
 
