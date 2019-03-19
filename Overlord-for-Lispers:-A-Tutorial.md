@@ -141,17 +141,17 @@ Consider a situation slightly similar to the above. In your project you have a f
   (depends-on '*file-lines*)
   ;;; !!!
   (dolist (file *file-lines*)
-    (depends-on (file file))))
+    (depends-on (uiop:parse-unix-namestring file))))
 ```
 
 You can see that `depends-on` is actually just a function: not a keyword, not a macro; just a function.
 
 (You can even call `depends-on` outside of the definition of a target. This records the specified dependencies as a dependency of the current package. Packages are the top-level targets in Overlord, like `all` in a Makefile.)
 
-Note that, in this case, it would be more efficient to use `files` and `depends-on-all`:
+Note that, in this case, it would be more efficient to use `depends-on` directly; it automatically flattens its arguments.
 
 ```
-(depends-on-all (files *file-lines*))
+(depends-on (mapcar #’uiop:parse-unix-namestring *file-lines*))
 ```
 
 ## Where files come from
@@ -190,7 +190,7 @@ Here is an example from the documentation of the [Apenwarr][] implementation of 
         (in.c (path-join in (extension "c"))))
     (cmd "gcc -MD -MF" in.d "-c -o" out in.c)
     (let ((deps (read-file-into-string in.d)))
-      (depends-on-all (lines deps)))))
+      (depends-on (mapcar #’uiop:parse-unix-namestring (lines deps))))))
 
 (file-target my-prog "myprog" (:out out)
   (let ((deps (list #p"a.o" #p"b.o")))
