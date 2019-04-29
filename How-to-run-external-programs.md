@@ -36,14 +36,16 @@ A list of strings (or pathnames) is incorporated unchanged, except that the path
     (cmd '("ls" #p"/tmp"))
     ≡ (run-program-in-dir* '("ls" "/tmp"))
 
-A property list is treated as a list of options for the call to `run-program`.
+A property list, in any position, is treated as a list of options for the call to `run-program`.
 
     (cmd '(:output :string) "ls" #p"/tmp")
+    ≡ (cmd "ls" #p"/tmp" '(:output :string))
     ≡ (run-program-in-dir* '("ls" "/tmp") :output :string)
 
-You can also inline any keyword arguments.
+You can also inline keyword arguments. They can also appear in any position, as long as they are in order.
 
     (cmd "ls" #p"/tmp" :output :string)
+    ≡ (cmd :output :string "ls" #p"/tmp")
     ≡ (run-program-in-dir* '("ls" "/tmp") :output :string)
 
 (In practice, however, if you want a string, however, you should use `$cmd`, which returns a string and strips any trailing newlines.)
