@@ -30,9 +30,9 @@ But there’s something familiar about `defvar`. It’s a bit like a target in a
 
 In Make order-only dependencies are the canonical way to depend on the existence of a directory. If the directory does not exist, it is created; if the directory already exists, nothing happens.
 
-You need a directory to exist before you can start writing to files in it. A variable defined using `defvar`, that holds a hash table, so you can write to the keys of that hash table later in your program – why is that different?
+You need a directory to exist before you can start writing to files in it. A variable defined using `defvar`, that holds a hash table, so you can write to the keys of that hash table later in your program, is really the same thing.
 
-This is the basic idea of Overlord: state in the Lisp image is analogous to state in the file system, and we can tame it the same way we tame the file system: with an expressive build system.
+This is the basic idea of Overlord: state in the Lisp image is analogous to state in the file system, and we can tame it the same way we tame the file system: with a sufficiently expressive build system.
 
 ## define-var-once
 
