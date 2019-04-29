@@ -36,13 +36,13 @@ need another form of namespacing. Accordingly patterns are given names
 (when they are defined with `defpattern`) and must be invoked by name.
 
 All that said, Overlord is a surprisingly faithful implementation of
-Redo, can be seen in [redo.lisp](https://github.com/ruricolist/overlord/blob/master/redo.lisp). It differs from Redo principally in that its idea of a target is based on a protocol, rather than being wedded to files.
+Redo, can be seen in [redo.lisp][]. It differs from Redo principally in that its idea of a target is based on a protocol, rather than being wedded to files.
 
 1. Like most practical Redo implementations, Overlord does not (by
-default) hash files to determine if they have changed. The timestamp
-of the file, however, is treated as a hash-like value: the file is
-rebuilt whenever it changes. This avoids both the drawbacks of hashing
-(slow) and the drawbacks of timestamp ordering (unreliable clocks). 
+default) hash targets to determine if they have changed. The timestamp
+of the target, however, is treated as a hash-like value: the target is
+rebuilt whenever its timestamp changes. This avoids both the drawbacks of hashing
+(slow) and the drawbacks of timestamp ordering (unreliable clocks).
 Actually the stamp of a file incorporates both its mtime and its size.
 2. Overlord deviates from the Redo model in how it decides
 what is a target. In Redo, this depends on the state of the
@@ -55,13 +55,14 @@ source file because it exists, and has no entry in the newly created
 database. So, instead of relying on the database to determine what is
 or is not a target, Overlord treats an existing X as a target if and
 only if there is a build script for X.
-3. Overlord deviates from the Redo model in how it builds
-file targets. Redo-like behavior –
+3. Overlord deviates from the Redo model in how it writes
+file targets to disk. Redo-like behavior –
 writing to a temp file that is atomically renamed to replace the
-target – is encouraged, but scripts can also choose to overwrite the target directly. This allows
+target – is encouraged, but a script can also choose to overwrite its target directly. This allows
 the script to choose *not* to write to the file if its output has not
 changed (e.g. using `overlord:write-file-if-changed`). In this way we
-achieve the same results as `redo-stamp` – the ability of a target to
+achieve the same result as `redo-stamp` – the ability of a target to
 declare itself unchanged – without complicating the underlying model. (It also simplifies working with external tools that do not let you specify an output file – a bad design, but unfortunately a common one.)
 
 [Grosskurth]: https://uwspace.uwaterloo.ca/handle/10012/2673
+[redo.lisp]: https://github.com/ruricolist/overlord/blob/master/redo.lisp
