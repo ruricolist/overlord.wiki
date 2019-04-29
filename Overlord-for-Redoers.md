@@ -11,7 +11,7 @@ addresses. Symbols have value cells and function cells (mutable
 locations); they have property lists; they are used as keys in
 arbitrary namespaces (more locations); they can be persisted, in fasl
 files and in saved images; and they are each uniquely addressed with a
-path (package name, symbol name).
+path (a tuple of package name and symbol name).
 
 The obvious difference between Overlord and Redo in practice is that
 Redo uses shell scripts, while Overlord’s “scripts” are written in
