@@ -34,6 +34,8 @@ You need a directory to exist before you can start writing to files in it. A var
 
 This is the basic idea of Overlord: state in the Lisp image is analogous to state in the file system, and we can tame it the same way we tame the file system: with a sufficiently expressive build system.
 
+(Note that Overlord /also/ handles files: the point is that state in the Lisp system and state in the file system have enough in common that the difference can be hidden behind a single protocol.)
+
 ## define-var-once
 
 The most annoying thing about `defvar` is that if you change the definition, nothing happens – the variable is not updated. Now consider `overlord:define-var-once`.
