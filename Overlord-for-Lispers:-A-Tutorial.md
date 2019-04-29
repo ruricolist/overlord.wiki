@@ -202,7 +202,7 @@ Here is an example from the documentation of the [Apenwarr][] implementation of 
 
 Note that both patterns and files must have names. In the case of a pattern the name is bound as a class; in the case of a file it is bound as a global lexical. Giving things names is the cost of doing everything inside Lisp. In one Lisp image there could be multiple projects using the same relative pathnames, or defining different ways to build files based on their extension. Names are necessary to differentiate them.
 
-`cmd` is a DSL for shell commands. You should use it when possible, as it takes care of ensuring that the command is run in the right directory, even in a multi-threaded environment.
+`cmd` is a [DSL for shell commands][cmd]. You should use it when possible, as it takes care of ensuring that the command is run in the right directory, even in a multi-threaded environment.
 
 `defpattern` defines a class. Equivalently, you could define the class using `defclass` and specialize some generic functions. But you should use `defpattern` if you can, since only patterns defined using `defpattern` will be considered out of date if the definition changes.
 
@@ -279,3 +279,4 @@ Configurations with dependencies are mostly useful to move expensive computation
 [Serapeum]: https://github.com/ruricolist/serapeum
 [local-time]: https://common-lisp.net/project/local-time/
 [Apenwarr]: https://github.com/apenwarr/redo
+[cmd]: https://github.com/ruricolist/overlord/wiki/How-to-run-external-programs
