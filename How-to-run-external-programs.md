@@ -48,6 +48,6 @@ You can also inline keyword arguments. They can also appear in any position, as 
     ≡ (cmd :output :string "ls" #p"/tmp")
     ≡ (run-program-in-dir* '("ls" "/tmp") :output :string)
 
-(In practice, however, if you want a string, however, you should use `$cmd`, which returns a string and strips any trailing newlines.)
+(In practice, however, if you want a string, however, you should use `$cmd`, which returns a string and strips a trailing newlines.)
 
 [Shake]: https://shakebuild.com/
