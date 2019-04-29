@@ -113,9 +113,7 @@ Notice the new dependency. We now have a variable that will be re-evaluated unde
 3. if the file (initially) found at `+my-file+` changes
 4. if the value of the variable `+my-file+` changes
 
-The quotation mark in the `depends-on` form creates a dependency on the variable itself, rather than on the value of the variable. Variables defined with Overlord have timestamps that other variables can depend on.
-
-(When I said “timestamp,” perhaps you started to worry. Reliance on the ability to order timestamps is arguably Make’s second biggest mistake (after tabs). But Overlord only uses timestamps for equality, not ordering.)
+The quotation mark in the `depends-on` form creates a dependency on the variable itself, rather than on the value of the variable. Variables defined with Overlord can depend on on other variables.
 
 (You should use a `+cage+` instead of `*earmuffs*` when defining variables with `defconfig`, for reasons that are outside the scope of a tutorial.)
 
