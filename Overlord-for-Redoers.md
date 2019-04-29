@@ -36,8 +36,7 @@ need another form of namespacing. Accordingly patterns are given names
 (when they are defined with `defpattern`) and must be invoked by name.
 
 All that said, Overlord is a surprisingly faithful implementation of
-Redo, can be seen in [redo.lisp](https://github.com/ruricolist/overlord/blob/master/redo.lisp). It differs from Redo principally in having a much more generalized idea
-of what can be a target.
+Redo, can be seen in [redo.lisp](https://github.com/ruricolist/overlord/blob/master/redo.lisp). It differs from Redo principally in that its idea of a target is based on a protocol, rather than being wedded to files.
 
 1. Like most practical Redo implementations, Overlord does not (by
 default) hash files to determine if they have changed. The timestamp
