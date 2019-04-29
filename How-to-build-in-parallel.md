@@ -11,9 +11,9 @@ You cannot turn on parallelism during a build, or for part of a build; it is all
 
 When parallelism is enabled, it is used in three ways:
 
-1. After a build, the database is saved in background. This doesn't make things any faster, but it makes them *feel* faster.
+1. After a build, the database is saved in the background.
 2. A permanent thread pool (2 threads per processor) is allocated for the sole purpose of reading file metadata. This can substantially speed up null builds, especially on slow file systems (and Windows).
-3. Targets are built in parallel, using fresh threads. The number of threads to spin up defaults to the number of processors; if you want more (or fewer), you can specify the number as an argument to `build`:
+3. Targets are built in parallel, using fresh threads. By default, the number of threads to spin up is equal to the number of processors; if you want more (or fewer), you can specify the number as an argument to `build`:
 
 ``` lisp
 (overlord:build 'mytarget :jobs 20) ;Start 19 threads (beside the current thread).
@@ -71,6 +71,4 @@ _______
 
 At the end of the build, Overlord prints information about the maximum level of concurrency actually achieved, so you can tune the size of the thread pool for future builds.
 
-A caveat: if you interrupt a threaded build, external processes that are spawned by the build are not automatically killed. At the moment, if you have to cancel a threaded build that makes heavy use of external processes, the safest way is simply to kill your Lisp process.
-
-Another caveat: at the time of this writing (2019), SBCL can deadlock during threaded builds. This is not a problem with Overlord, but a problem with SBCL: if you start a lot of threads in a fresh SBCL session, and those threads call generic functions, the process of initializing SBCL’s CLOS caches can deadlock.
+A caveat: at the time of this writing (2019), SBCL can deadlock during threaded builds. This is not a problem with Overlord, but a problem with SBCL: if you start a lot of threads in a fresh SBCL session, and those threads call generic functions, the process of initializing SBCL’s CLOS caches can deadlock.
