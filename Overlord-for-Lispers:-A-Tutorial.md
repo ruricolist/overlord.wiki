@@ -90,6 +90,12 @@ Now we have a variable that will be re-evaluated under three conditions:
 2. if the definition changes
 3. if the file found at `*my-file*` changes
 
+A target can be rebuilt by re-evaluating its definition, but it can also be rebuilt by name with `build`:
+
+```
+(overlord:build '*file-lines*)
+```
+
 ## defconfig
 
 The new definition of `*file-lines*` is now much more precise. But there is an obvious flaw: what if you change the name of the file? Then `*file-lines*` will be out of date, because it will contain the data from the wrong file.
