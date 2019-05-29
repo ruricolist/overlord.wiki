@@ -171,7 +171,7 @@ Overlord builds on the ASDF convention. When resolving a relative file name, Ove
 The simplest case is where the package and the system have the same  name. In this case, you do not have to do anything.
 
 Otherwise, you have to tell Overlord what base directory to use for
-the current package belongs to by evaluating `set-package-base`.
+the current package by evaluating `set-package-base`.
 
 ```
 ;; Look for files relative to the base directory of system :my-proj.
@@ -187,7 +187,7 @@ Now that we know how file names are resolved, we are ready to introduce `file-ta
 
 Up to this point, we’ve been comparing Overlord to Make, but now that we are actually building files, we must be admitted that Overlord does not use the Make model; it is an implementation of Redo.
 
-Here is an example from the documentation of the [Apenwarr][] implementation of Redo. It does a good job of showing how a Redo-style system differs from the Make model.
+Here is an example from the documentation of the [Apenwarr][] implementation of Redo. It does a good job of showing how a Redo-style system differs from the Make model. In this case we are compiling a C file. As a side effect of the compilation, a list of header files is written to disk. We then read the file and depend on the header files it contains.
 
 ```
 (defpattern c-object-file (:in in :out out) ()
@@ -208,7 +208,7 @@ Here is an example from the documentation of the [Apenwarr][] implementation of 
 
 Note that both patterns and files must have names. In the case of a pattern the name is bound as a class; in the case of a file it is bound as a global lexical. Giving things names is the cost of doing everything inside Lisp. In one Lisp image there could be multiple projects using the same relative pathnames, or defining different ways to build files based on their extension. Names are necessary to differentiate them.
 
-`cmd` is a [DSL for shell commands][cmd]. You should use it when possible, as it takes care of ensuring that the command is run in the right directory, even in a multi-threaded environment.
+`cmd` is a [DSL for shell commands][cmd]. You should use it when possible, as it takes care of ensuring that the command is run in the right directory, even in a multi-threaded build.
 
 `defpattern` defines a class. Equivalently, you could define the class using `defclass` and specialize some generic functions. But you should use `defpattern` if you can, since only patterns defined using `defpattern` will be considered out of date if the definition changes.
 
