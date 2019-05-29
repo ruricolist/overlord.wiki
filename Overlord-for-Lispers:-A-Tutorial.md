@@ -4,7 +4,7 @@
 
 Before we look at Overlord, stop and consider `defvar`. Take a moment to think about how strange it must seem coming from other programming languages.
 
-To review: there are two ways to define a global variable (`defparameter` and `defvar`). The difference between them is how they behave when evaluated in the same session: `defvar` only re-evaluates it definition if the variable has not already been defined.
+To review: there are two ways to define a global variable (`defparameter` and `defvar`). The difference between them is how they behave when evaluated in the same session: `defvar` only re-evaluates its definition if the variable has not already been defined.
 
 (All examples are in the `overlord-user` package, which uses Overlord as well as [Alexandria][] and [Serapeum][]).
 
