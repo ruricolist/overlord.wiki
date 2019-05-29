@@ -1,4 +1,4 @@
-Overlord supports parallelism, but it is not on by default. Even without parallelism, it tries to discourage reliance on side effects by, whenever possible, randomizing the order in which targets are built.
+Overlord supports parallelism, but it is not on by default. Even without parallelism, however, Overlord tries to discourage reliance on side effects by randomizing the order in which dependencies are built.
 
 Support for parallelism is behind a flag:
 
