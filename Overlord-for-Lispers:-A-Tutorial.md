@@ -1,5 +1,3 @@
-# Overlord for Lispers: A Tutorial
-
 ## Prelude: defvar is weird
 
 Before we look at Overlord, stop and consider `defvar`. Take a moment to think about how strange it must seem coming from other programming languages.
