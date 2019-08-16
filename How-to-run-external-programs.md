@@ -1,4 +1,4 @@
-The preferred way to run external commands in Overlord is to use `overlord:cmd`. This is a function (loosely inspired by similar functionality in [Shake][]) that interprets a simple DSL for external commands.
+The preferred way to run external commands in Overlord is to use `overlord:cmd` (or `overlord:$cmd`, if you want a string back). This is a function (loosely inspired by similar functionality in [Shake][]) that interprets a simple DSL for external commands.
 
 If you don’t want to use `cmd`, don’t use UIOP directly. Instead, use `overlord:run-program-in-dir*`. This will take care of running the command in the right directory even in a multi-threaded build. (Just in case you didn’t know: the OS-level working directory is per-process, not per-thread; you can’t change the working directory for one thread without changing it for every thread. This is true of Windows and Unix.)
 
