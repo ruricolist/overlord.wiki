@@ -169,14 +169,17 @@ Overlord builds on the ASDF convention. When resolving a relative file name, Ove
 The simplest case is where the package and the system have the same  name. In this case, you do not have to do anything.
 
 Otherwise, you have to tell Overlord what base directory to use for
-the current package by evaluating `set-package-base`.
+the current package by evaluating `set-package-base` or `set-package-system`.
 
 ```
-;; Look for files relative to the base directory of system :my-proj.
-(set-package-base "" :my-proj)
+;; Look for files relative to the base directory of system my-proj.
+(set-package-system :my-proj)
 
 ;; Look for files relative to ~/my-project.
 (set-package-base "~/my-project")
+
+;; Look for files relative to the directory `assets/` in the system my-proj.
+(set-package-base "assets/" :my-proj)
 ```
 
 ## Building files
