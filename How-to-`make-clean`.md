@@ -1,4 +1,4 @@
-The short answer: don’t. Use version control. E.g. Git can do it for you, with git-clean:
+The short answer: don’t. The whole idea of a build system deleting files is obsolete. This should be the responsibility of version control. E.g. Git can do it for you, with git-clean:
 
 ``` lisp
 (deftask clean
