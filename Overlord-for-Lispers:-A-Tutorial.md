@@ -160,27 +160,7 @@ Note that, in this case, it would be more efficient to use `depends-on` directly
 
 ## Where files come from
 
-At this point we need to stop and address the most awkward part of making a REPL-centric build system: how do we find our files? A command-line build system can rely on the working directory, but the working directory is meaningless in a multi-threaded environment.
-
-The only standard is the ASDF convention: there are systems, with strings for names, and there is a configurable registry that translates the name of a system to a directory.
-
-Overlord builds on the ASDF convention. When resolving a relative file name, Overlord looks for the root directory of the system associated with the current package.
-
-The simplest case is where the package and the system have the same  name. In this case, you do not have to do anything.
-
-Otherwise, you have to tell Overlord what base directory to use for
-the current package by evaluating `set-package-base` or `set-package-system`.
-
-```
-;; Look for files relative to the base directory of system my-proj.
-(set-package-system :my-proj)
-
-;; Look for files relative to ~/my-project.
-(set-package-base "~/my-project")
-
-;; Look for files relative to the directory `assets/` in the system my-proj.
-(set-package-base "assets/" :my-proj)
-```
+At this point we need to stop and address: how does Overlord find your files? This is the subject of a [separate article](https://github.com/ruricolist/overlord/wiki/Finding-your-files). Short answer: if your package and system have different names, you may need to use `overlord:set-package-system` to associate them.
 
 ## Building files
 
