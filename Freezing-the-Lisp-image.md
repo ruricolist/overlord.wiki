@@ -1,5 +1,3 @@
-# Freezing the Lisp image
-
 During development, as targets are defined and re-defined, and rebuilt
 or not rebuilt, the actual state of the Lisp world will drift away
 from the one specified by Overlord’s dependency graph. Before an image
