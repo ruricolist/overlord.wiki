@@ -150,9 +150,9 @@ Consider a situation slightly similar to the above. In your project you have a f
 
 You can see that `depends-on` is actually just a function: not a keyword, not a macro; just a function.
 
-(You can even call `depends-on` outside of the definition of a target. This records the specified dependencies as a dependency of the current package. Packages are the top-level targets in Overlord, like `all` in a Makefile.)
+(You can even call `depends-on` outside of the definition of a target. This records a dependency for the current package; yes, packages are targets too.)
 
-Note that, in this case, it would be more efficient to use `depends-on` directly; it automatically flattens its arguments.
+Warning: the above example is not idiomatic. If you have a list of targets, instead of using `dolist`, you should just call `depends-on`; it automatically flattens its arguments.
 
 ```
 (depends-on (mapcar #’uiop:parse-unix-namestring *file-lines*))
