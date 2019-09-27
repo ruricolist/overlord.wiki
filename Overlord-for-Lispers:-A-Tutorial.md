@@ -166,7 +166,7 @@ At this point we need to stop and address: how does Overlord find your files? Th
 
 Now that we know how file names are resolved, we are ready to introduce `file-target` and `defpattern`.
 
-Up to this point, we’ve been comparing Overlord to Make, but now that we are actually building files, we must be admitted that Overlord does not use the Make model; it is an implementation of Redo.
+Up to this point, we’ve been comparing Overlord to Make, but now that we are actually building files, it must be admitted that Overlord does not use the Make model; it is actually an implementation of [Redo][]. This is why it doesn't matter where you define your dependencies: unlike Make (or ASDF, for that matter) Redo is naturally recursive.
 
 Here is an example from the documentation of the [Apenwarr][] implementation of Redo. It does a good job of showing how a Redo-style system differs from the Make model. In this case we are compiling a C file. As a side effect of the compilation, a list of header files is written to disk. We then read the file and depend on the header files it contains.
 
@@ -179,7 +179,7 @@ Here is an example from the documentation of the [Apenwarr][] implementation of 
     (let ((deps (read-file-into-string in.d)))
       (depends-on (mapcar #’uiop:parse-unix-namestring (lines deps))))))
 
-(file-target my-prog "myprog" (:out out)
+(file-target my-prog (:path "myprog" :out out)
   (let ((deps (list #p"a.o" #p"b.o")))
     (depends-on
      (loop for dep in deps
@@ -187,7 +187,11 @@ Here is an example from the documentation of the [Apenwarr][] implementation of 
     (cmd "gcc -o" out deps)))
 ```
 
-Note that both patterns and files must have names. In the case of a pattern the name is bound as a class; in the case of a file it is bound as a global lexical. Giving things names is the cost of doing everything inside Lisp. In one Lisp image there could be multiple projects using the same relative pathnames, or defining different ways to build files based on their extension. Names are necessary to differentiate them.
+The `:path` argument to `file-target` is optional; if you omit it the path is derived by downcasing (actually, case-inverting) the name of the target.
+
+Note that both patterns and files must have names. In the case of a pattern the name is bound as a class; in the case of a file it is bound as a global lexical (or a special variable, if the name has `*earmuffs*`).
+
+Giving things names is the cost of doing everything inside Lisp. In one Lisp image there could be multiple projects using the same relative pathnames, or defining different ways to build files based on their extension. Names are necessary to differentiate them.
 
 `cmd` is a [DSL for shell commands][cmd]. You should use it when possible, as it takes care of ensuring that the command is run in the right directory, even in a multi-threaded build.
 
@@ -267,3 +271,4 @@ Configurations with dependencies are mostly useful to move expensive computation
 [local-time]: https://common-lisp.net/project/local-time/
 [Apenwarr]: https://github.com/apenwarr/redo
 [cmd]: https://github.com/ruricolist/overlord/wiki/How-to-run-external-programs
+[Redo]: https://cr.yp.to/redo.html
