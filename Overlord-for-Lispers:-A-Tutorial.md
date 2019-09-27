@@ -166,7 +166,7 @@ At this point we need to stop and address: how does Overlord find your files? Th
 
 Now that we know how file names are resolved, we are ready to introduce `file-target` and `defpattern`.
 
-Up to this point, we’ve been comparing Overlord to Make, but now that we are actually building files, it must be admitted that Overlord does not use the Make model; it is actually an implementation of [Redo][]. This is why it doesn't matter where you define your dependencies: unlike Make (or ASDF, for that matter) Redo is naturally recursive.
+Up to this point, we’ve been comparing Overlord to Make, but now that we are actually building files, it must be admitted that Overlord does not use the Make model; it is actually based on [Redo][]. This is why it doesn't matter where you define your dependencies: unlike Make (or ASDF, for that matter) Overlord, being based on Redo, is naturally recursive.
 
 Here is an example from the documentation of the [Apenwarr][] implementation of Redo. It does a good job of showing how a Redo-style system differs from the Make model. In this case we are compiling a C file. As a side effect of the compilation, a list of header files is written to disk. We then read the file and depend on the header files it contains.
 
