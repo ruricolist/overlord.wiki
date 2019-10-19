@@ -6,7 +6,7 @@ To set up a new project, from a Lisp REPL, run:
 (overlord:start-project "my-project")
 ```
 
-This will create a project skeleton in `~/common-lisp/my-project/`.
+This will create a project skeleton in `~/common-lisp/my-project/`. (If you want the project elsewhere, just specify an absolute path -- e.g. `(overlord:start-project "~/projects/my-project")`.)
 
 You can then build your project – even from a fresh REPL, without first loading Overlord – by evaluating:
 
