@@ -14,7 +14,7 @@ You can then build your project – even from a fresh REPL, without first loadin
 (asdf:make "my-project")
 ```
 
-If you use the Overlord CLI, this is even easier:
+If you use the [Overlord CLI][cli], this is even easier:
 
 ``` shell
 overlord init # Start a project in the current directory.
@@ -41,3 +41,5 @@ Calling `(asdf:make "my-project")` will then, after loading the system, build a 
   (overlord:deftask all
     (overlord:depends-on "text.html"))
 ```
+
+[cli]: https://github.com/ruricolist/overlord-cli
