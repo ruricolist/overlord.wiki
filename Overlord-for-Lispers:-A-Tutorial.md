@@ -256,7 +256,7 @@ You can wrap any named function as an oracle.
 
 ## Appendix: defconfig and define-target-config
 
-Configurations are global Lisp bindings. They have some of the qualities of variables (they can be rebound) and some of the qualities of constants (they are evaluated at compile time, not load time). The important thing to understand about configurations is that they have an associated stamp (a hash) which is dumped into the macroexpansion of the form, and thus saved in the fasl, and so persists across Lisp sessions.
+Configurations are global Lisp bindings. They have some of the qualities of variables (they can be rebound) and some of the qualities of constants (they are evaluated at compile time, not load time).
 
 Configurations are fundamental to Overlord. Most target-defining forms implicitly depend on a configuration that holds a copy of the definition. (This is how Overlord detects redefinitions.)
 
