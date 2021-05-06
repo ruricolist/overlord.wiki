@@ -1,6 +1,6 @@
-## Prelude: defvar is weird
+## Prelude: the scandal of defvar
 
-Before we look at Overlord, stop and consider `defvar`. Take a moment to think about how strange it must seem coming from other programming languages.
+Take a moment to think about how strange `defvar` must seem coming from other programming languages.
 
 To review: there are two ways to define a global variable (`defparameter` and `defvar`). The difference between them is how they behave when evaluated in the same session: `defvar` only re-evaluates its definition if the variable has not already been defined.
 
@@ -22,9 +22,9 @@ To review: there are two ways to define a global variable (`defparameter` and `d
 
 Why do we need `defvar`? To hold state that we expect to change during the program’s run. And why do we need `defvar` to behave the way it does – not to re-evaluate its form? To avoid destroying the state we have built up in the course of development when we re-load our source files.
 
-(If you think about it, `defvar` encapsulates a lot of what is distinctive about development in Lisp.)
+(If you think about it, `defvar` summarizes a lot of what is distinctive about development in Lisp.)
 
-But there’s something familiar about `defvar`. It’s a bit like a target in a build system. Specifically, it’s a bit like an [order-only dependency](https://www.gnu.org/software/make/manual/html_node/Prerequisite-Types.html) in a Makefile.
+But there’s something familiar about the behavior of `defvar`. It’s a bit like a target in a build system. Specifically, it’s a bit like an [order-only dependency](https://www.gnu.org/software/make/manual/html_node/Prerequisite-Types.html) in a Makefile.
 
 In Make order-only dependencies are the canonical way to depend on the existence of a directory. If the directory does not exist, it is created; if the directory already exists, nothing happens.
 
