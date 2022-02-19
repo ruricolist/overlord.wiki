@@ -36,7 +36,7 @@ need another form of namespacing. Accordingly patterns are given names
 (when they are defined with `defpattern`) and must be invoked by name.
 
 All that said, Overlord is a surprisingly faithful implementation of
-Redo, can be seen in [redo.lisp][]. It differs from Redo principally in that its idea of a target is based on a protocol, rather than being wedded to files.
+Redo, as can be seen in [redo.lisp][]. It differs from Redo principally in that its idea of a target is based on a protocol, rather than being wedded to files.
 
 1. Like most practical Redo implementations, Overlord does not (by
 default) hash targets to determine if they have changed. The timestamp
@@ -48,12 +48,12 @@ Actually the stamp of a file incorporates both its mtime and its size.
 what is a target. In Redo, this depends on the state of the
 file system – a prerequisite is a target under two conditions: it does
 not exist, or it exists and has an entry in the database. In Overlord,
-however, the database is discarded with every time the version of
+however, the database is discarded every time the version of
 Overlord is incremented. The same goes for the Lisp implementation.
 You could easily end up in a condition where a target is treated as a
 source file because it exists, and has no entry in the newly created
 database. So, instead of relying on the database to determine what is
-or is not a target, Overlord treats an existing X as a target if and
+or is not a target, Overlord treats an existing X as a target
 only if there is a build script for X.
 3. Overlord deviates from the Redo model in how it writes
 file targets to disk. Redo-like behavior –
