@@ -1,10 +1,10 @@
-Overlord supports parallelism, but it is not on by default. Even without parallelism, however, Overlord tries to discourage reliance on side effects by randomizing the order in which dependencies are built.
+Overlord supports parallelism by default. Even without parallelism, however, Overlord tries to discourage reliance on side effects by randomizing the order in which dependencies are built.
 
-Support for parallelism is behind a flag:
+Support for parallelism is controlled by a flag:
 
 ``` lisp
-(overlord:use-threads-p) => NIL   ; The default.
-(setf (overlord:use-threads-p) t) ; Turn on parallelism.
+(overlord:use-threads-p) => T   ; The default.
+(setf (overlord:use-threads-p) nil) ; Turn off parallelism.
 ```
 
 You cannot turn on parallelism during a build, or for part of a build; it is all or nothing.
